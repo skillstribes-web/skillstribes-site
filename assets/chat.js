@@ -38,7 +38,7 @@
     ".stc-form textarea{flex:1;resize:none;height:42px;max-height:110px;padding:10px;border:1px solid var(--line,#d5ddef);border-radius:10px;background:var(--bg,#f6f8fd);color:var(--fg,#101a33);font:inherit}" +
     ".stc-form button{border:0;border-radius:10px;padding:0 14px;background:var(--gold,#2750d6);color:var(--on-gold,#fff);font-weight:600;cursor:pointer}" +
     ".stc-form button:disabled{opacity:.5;cursor:default}" +
-    ".stc-note{padding:0 12px 10px;color:var(--muted,#4a5878);font-size:.75rem}";
+    ".stc-note{padding:0 12px 10px;color:var(--muted,#4a5878);font-size:.75rem}.stc-note a{color:inherit;text-decoration:underline}";
 
   var style = document.createElement("style");
   style.textContent = css;
@@ -97,7 +97,10 @@
   send.type = "submit";
   form.appendChild(input);
   form.appendChild(send);
-  var note = el("div", "stc-note", "This assistant uses AI and can make mistakes. Please don't share sensitive personal information. Details you send for a quote go to our team.");
+  var note = el("div", "stc-note", "This assistant uses AI and can make mistakes. Please don't share sensitive personal information. Details you send for a quote go to our team. ");
+  var pl = el("a", "", "Privacy");
+  pl.href = "/privacy/";
+  note.appendChild(pl);
 
   panel.appendChild(head);
   panel.appendChild(log);
