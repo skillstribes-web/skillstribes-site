@@ -53,6 +53,11 @@
 
   // Text with tappable links, built without innerHTML.
   function fill(node, text) {
+    // Turn markdown like [label](https://...) or **bold** into plain text before adding links.
+    text = String(text)
+      .replace(/\[([^\]]*)\]\((?:mailto:)?([^)\s]+)\)/g, "$2")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/__([^_]+)__/g, "$1");
     var re = /(https?:\/\/[^\s)]+|info@skillstribes\.com)/g, last = 0, m;
     while ((m = re.exec(text))) {
       if (m.index > last) node.appendChild(document.createTextNode(text.slice(last, m.index)));
