@@ -5,6 +5,12 @@
   var script = document.currentScript;
   var ENDPOINT = script && script.getAttribute("data-endpoint");
   if (!ENDPOINT) return;
+  // Demo mode: data-bot="<slug>" loads a demo assistant built for a prospect (knowledge on /demo/<slug>/).
+  var BOT = script.getAttribute("data-bot") || "";
+  var DEMO_CO = script.getAttribute("data-company") || "";
+  var DEMO_GREET = script.getAttribute("data-greeting") || "";
+  var DEMO_CHIPS = (script.getAttribute("data-chips") || "").split("|").filter(Boolean);
+  var AUTO_OPEN = script.hasAttribute("data-open");
 
   var WA = "923338318082";
   var EMAIL = "info@skillstribes.com";
@@ -83,8 +89,8 @@
   panel.setAttribute("aria-label", "Skills Tribes chat");
   var head = el("div", "stc-head");
   var title = el("div");
-  title.appendChild(el("b", "", "Skills Tribes"));
-  title.appendChild(el("small", "", "AI assistant · replies in English, Urdu or Arabic"));
+  title.appendChild(el("b", "", BOT ? DEMO_CO : "Skills Tribes"));
+  title.appendChild(el("small", "", BOT ? "Demo assistant by Skills Tribes · English, Arabic or Urdu" : "AI assistant · replies in English, Urdu or Arabic"));
   var x = el("button", "stc-x", "×");
   x.type = "button";
   x.setAttribute("aria-label", "Close chat");
@@ -102,7 +108,9 @@
   send.type = "submit";
   form.appendChild(input);
   form.appendChild(send);
-  var note = el("div", "stc-note", "This assistant uses AI and can make mistakes. Please don't share sensitive personal information. Details you send for a quote go to our team. ");
+  var note = el("div", "stc-note", BOT
+    ? "Demo built by Skills Tribes from public information on " + DEMO_CO + "'s website. It uses AI and can make mistakes. Chats are not saved. "
+    : "This assistant uses AI and can make mistakes. Please don't share sensitive personal information. Details you send for a quote go to our team. ");
   var pl = el("a", "", "Privacy");
   pl.href = "/privacy/";
   note.appendChild(pl);
@@ -130,7 +138,24 @@
     scroll();
   }
 
+  function demoLeadCard(lead) {
+    var lines = [];
+    if (lead.name) lines.push("Name: " + lead.name);
+    if (lead.contact) lines.push("Contact: " + lead.contact);
+    if (lead.need) lines.push("Needs: " + lead.need);
+    var box = el("div", "stc-lead");
+    box.appendChild(el("div", "", "In your live assistant, these details would go straight to your team on WhatsApp:"));
+    box.appendChild(el("div", "stc-m stc-bot", lines.join("\n")));
+    var wa = el("a", "stc-wa", "Like it? Message Skills Tribes");
+    wa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hello Skills Tribes, we tried the demo assistant for " + DEMO_CO + " and would like to know more about the free trial.");
+    wa.target = "_blank"; wa.rel = "noopener";
+    box.appendChild(wa);
+    log.appendChild(box);
+    scroll();
+  }
+
   function leadCard(lead) {
+    if (BOT) { demoLeadCard(lead); return; }
     var lines = ["Hello Skills Tribes,"];
     if (lead.name) lines.push("Name: " + lead.name);
     if (lead.company) lines.push("Company: " + lead.company);
@@ -156,9 +181,9 @@
   function greet() {
     if (greeted) return;
     greeted = true;
-    bot("Hello! I can answer questions about Skills Tribes: our HVAC maintenance software, HaulDesk for transport companies, clinic appointments, WhatsApp AI assistants and more. What would you like to know?");
+    bot(BOT ? (DEMO_GREET || "Hello! How can we help you today?") : "Hello! I can answer questions about Skills Tribes: our HVAC maintenance software, HaulDesk for transport companies, clinic appointments, WhatsApp AI assistants and more. What would you like to know?");
     var chips = el("div", "stc-chips");
-    ["What does the HVAC software do?", "How does the free pilot work?", "Tell me about HaulDesk", "I want a WhatsApp AI assistant"].forEach(function (q) {
+    (BOT ? DEMO_CHIPS : ["What does the HVAC software do?", "How does the free pilot work?", "Tell me about HaulDesk", "I want a WhatsApp AI assistant"]).forEach(function (q) {
       var c = el("button", "stc-chip", q);
       c.type = "button";
       c.addEventListener("click", function () { chips.remove(); ask(q); });
@@ -193,7 +218,7 @@
     fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: history.slice(-10) }),
+      body: JSON.stringify(BOT ? { bot: BOT, messages: history.slice(-10) } : { messages: history.slice(-10) }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.json(); }).then(function (d) {
       typing.remove();
@@ -222,5 +247,7 @@
   x.addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("open")) close(); });
   form.addEventListener("submit", function (e) { e.preventDefault(); var t = input.value; input.value = ""; ask(t); });
+  window.stcOpen = open;
+  if (AUTO_OPEN) setTimeout(open, 600);
   input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit")); } });
 })();

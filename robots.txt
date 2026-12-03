@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /assets/portfolio/
+Disallow: /demo/
 
 Sitemap: https://skillstribes.com/sitemap.xml
