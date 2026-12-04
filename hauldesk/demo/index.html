@@ -319,7 +319,7 @@ select.status{height:34px; border-radius:7px; border:1px solid var(--line); back
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 (function(){
-const LS='hauldesk-demo-v6';
+const LS='hauldesk-demo-v7';
 const pad=n=>String(n).padStart(2,'0');
 const today=new Date(); today.setHours(0,0,0,0);
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -1562,6 +1562,11 @@ function tripForm(pre){
   const own=S.vehicles.filter(v=>!v.repair);
   return `<form class="panel" id="tf" aria-labelledby="tf-h" novalidate>
   <h2 id="tf-h">New Trip</h2>
+  <div class="hint" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <label class="btn" for="t-scan" style="cursor:pointer">📷 Scan bilty photo (AI)</label>
+    <input type="file" id="t-scan" accept="image/*" capture="environment" hidden>
+    <span id="t-scan-msg">AI reads the bilty and fills this form. Check it, then save.</span>
+  </div>
   <div class="fgrid">
     <label class="field" for="t-date">Date<input type="date" id="t-date" value="${TODAY}"></label>
     <label class="field" for="t-client">Client<select id="t-client">${S.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
@@ -1592,6 +1597,37 @@ function tripForm(pre){
   <div class="err" id="t-err" hidden></div>
   <div class="actions"><button type="button" class="btn" data-act="close">Cancel</button><button type="submit" class="btn primary">Save Trip</button></div>
   </form>`;
+}
+/* ---------- AI bilty scan ---------- */
+// Address of the Supabase Edge Function "bilty-scan". Empty = AI not set up yet.
+const AI_SCAN_URL='';
+function shrinkImage(file){ return new Promise((ok,bad)=>{ const img=new Image(), u=URL.createObjectURL(file);
+  img.onload=()=>{ const k=Math.min(1,1600/Math.max(img.width,img.height)), c=document.createElement('canvas');
+    c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg',0.85).split(',')[1]); };
+  img.onerror=()=>{ URL.revokeObjectURL(u); bad(new Error('Could not open this image.')); }; img.src=u; }); }
+function pickOption(selId,text){ const s=$(selId); if(!s||!text) return false; const q=String(text).toLowerCase().trim();
+  const o=[...s.options].find(x=>x.text.toLowerCase()===q)||[...s.options].find(x=>x.text.toLowerCase().includes(q)||q.includes(x.text.toLowerCase().split(' · ')[0]));
+  if(o){ s.value=o.value; return true; } return false; }
+function setVal(id,v){ const el=$(id); if(el&&v!==null&&v!==undefined&&v!=='') el.value=v; }
+async function scanBilty(file){
+  const msg=$('t-scan-msg'); if(!msg) return;
+  if(!AI_SCAN_URL){ msg.textContent='AI scan is not switched on yet in this demo.'; return; }
+  msg.textContent='Reading the bilty…';
+  try{
+    const image=await shrinkImage(file);
+    const r=await fetch(AI_SCAN_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image,media_type:'image/jpeg',cities:CITIES,vehicle_types:VTYPES,clients:S.clients.map(c=>c.name)})});
+    const d=await r.json(); if(!r.ok) throw new Error(d.error||'AI could not read this photo.');
+    const miss=[];
+    setVal('t-date',d.date); setVal('t-goods',d.goods); setVal('t-weight',d.weight_ton); setVal('t-rate',d.client_rate); setVal('t-paid',d.advance);
+    if(!pickOption('t-client',d.client)&&d.client) miss.push('client "'+d.client+'"');
+    if(!pickOption('t-from',d.from)&&d.from) miss.push('from "'+d.from+'"');
+    if(!pickOption('t-to',d.to)&&d.to) miss.push('to "'+d.to+'"');
+    pickOption('t-vtype',d.vehicle_type);
+    if(d.vehicle_no){ if(!pickOption('t-veh',d.vehicle_no)){ const h=document.querySelector('input[name="t-mode"][value="hire"]'); if(h) h.checked=true; setVal('t-vno',d.vehicle_no); } }
+    calcForm();
+    msg.textContent='Filled by AI. Please check every field before saving.'+(miss.length?' Not found in your lists: '+miss.join(', ')+'.':'');
+  }catch(err){ msg.textContent=err.message||'AI could not read this photo.'; }
 }
 const val=id=>{const el=$(id);return el?el.value:'';};
 const nv=id=>Number(val(id))||0;
@@ -1754,6 +1790,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   const t=e.target, id=t.id, v=t.value;
   if(id==='region'){ switchRegion(v); return; }
+  if(id==='t-scan'){ if(t.files&&t.files[0]) scanBilty(t.files[0]); t.value=''; return; }
   if(id==='usd'){ USD=t.checked; save(); render(); toast('Amounts in '+cu()); return; }
   if(t.closest('#tf')) calcForm();
   if(t.name==='c-type') syncCashHeads();
