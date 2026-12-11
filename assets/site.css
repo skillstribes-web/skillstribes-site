@@ -430,3 +430,16 @@ header .wrap { transition: padding 0.3s ease; }
 @media (min-width: 1200px) { .hero-photo { margin-right: -56px; } }
 .hero-photo img { border-radius: 20px; box-shadow: 0 34px 70px -30px rgba(16, 26, 51, 0.4), 0 0 0 6px var(--glow); }
 @media (max-width: 900px) { .hero-photo { max-width: 640px; margin: 12px auto 0; } }
+
+/* tablets / small laptops: keep the whole menu on one line */
+@media (min-width: 641px) and (max-width: 1100px) {
+  header nav { gap: 6px; }
+  header nav a.nav-link { padding-inline: 8px; font-size: 0.92rem; }
+  header nav .btn { white-space: nowrap; padding-inline: 14px; margin-left: 6px; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  header .wrap { flex-wrap: wrap; row-gap: 10px; }
+  header nav { order: 3; width: 100%; overflow-x: auto; gap: 14px; padding-bottom: 4px; scrollbar-width: none; }
+  header nav::-webkit-scrollbar { display: none; }
+  header nav a.nav-link { white-space: nowrap; }
+}
