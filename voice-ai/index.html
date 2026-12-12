@@ -51,6 +51,9 @@
 .code-form input{min-height:46px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 1rem var(--mono);width:12em;text-transform:uppercase}
 .code-help{font-size:.85rem;color:var(--muted)}
 [hidden]{display:none!important}
+.rec{margin:26px 0 0}
+.rec video{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#000}
+.rec figcaption{color:var(--muted);font-size:.85rem;margin-top:8px}
 .transcript{border-top:1px solid var(--line);max-height:260px;min-height:120px;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
 .transcript .empty{margin:auto;color:var(--muted);font-size:.88rem;text-align:center;max-width:300px}
 .line{max-width:90%;padding:7px 11px;border-radius:12px;font-size:.92rem;line-height:1.5}
@@ -117,6 +120,12 @@
         <h1>A receptionist that <span class="v-grad">answers every call.</span></h1>
         <p class="v-lead">Our demo AI voice receptionist answers common questions, takes an appointment request, reads the details back to the caller and saves them to a Google Sheet for the team. Live demo calls are available on request: contact us and we will send you an access code.</p>
         <div class="v-facts"><span>English, Arabic, Urdu</span><span>Appointment requests</span><span>Saved to Google Sheets</span><span>No medical advice</span></div>
+        <figure class="rec">
+          <video controls preload="metadata" playsinline poster="/assets/video/voice-agent-demo-poster.jpg" width="1280" height="588">
+            <source src="/assets/video/voice-agent-demo.mp4" type="video/mp4">
+          </video>
+          <figcaption>Recorded demo call (about 2 minutes): questions, an appointment request, and the new row appearing in Google Sheets. Sample name and number.</figcaption>
+        </figure>
       </div>
 
       <div>
