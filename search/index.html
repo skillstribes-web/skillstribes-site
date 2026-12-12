@@ -119,6 +119,25 @@
     var a = Math.max(0, i - 80), b = Math.min(t.length, i + 140);
     return (a > 0 ? "\u2026" : "") + t.slice(a, b) + (b < t.length ? "\u2026" : "");
   }
+  var SYN = {
+    chatbot: ["chatbot", "chat assistant", "assistant", "chat"], chatbots: ["chatbot", "chat assistant", "assistant", "chat"],
+    bot: ["assistant", "chat"], bots: ["assistant", "chat"], ai: ["ai", "assistant"],
+    agent: ["agent", "assistant"], agents: ["agent", "assistant"],
+    voice: ["voice", "call", "receptionist"], call: ["call", "voice"], calls: ["call", "voice"], phone: ["phone", "call", "voice"], receptionist: ["receptionist", "voice"],
+    price: ["price", "aed", "pkr", "cost", "fee", "month"], prices: ["price", "aed", "pkr", "cost", "fee", "month"], pricing: ["price", "aed", "pkr", "cost", "fee", "month"], cost: ["cost", "price", "aed", "pkr", "fee"], rate: ["rate", "price", "aed", "pkr"], fees: ["fee", "price"],
+    truck: ["truck", "transport", "freight"], trucks: ["truck", "transport", "freight"], freight: ["freight", "transport"], logistics: ["logistics", "transport", "freight"],
+    clinic: ["clinic", "healthcare", "patient"], clinics: ["clinic", "healthcare", "patient"], doctor: ["doctor", "clinic", "patient"], hospital: ["hospital", "clinic", "healthcare"], dental: ["dental", "clinic", "teeth"],
+    hvac: ["hvac", "maintenance", "ac "], ac: ["hvac", "ac "], amc: ["amc", "maintenance", "contract"],
+    automation: ["automation", "automated", "workflow"], workflow: ["workflow", "automated", "automation"],
+    website: ["website", "web"], demo: ["demo", "trial"], trial: ["trial", "free"], contact: ["contact", "email", "whatsapp"],
+    arabic: ["arabic"], urdu: ["urdu"], booking: ["booking", "appointment", "request"], appointment: ["appointment", "booking"]
+  };
+  function alts(w) {
+    if (SYN[w]) return SYN[w];
+    if (w.length > 3 && w.slice(-1) === "s" && SYN[w.slice(0, -1)]) return SYN[w.slice(0, -1)];
+    if (w.length > 3 && w.slice(-1) === "s") return [w, w.slice(0, -1)];
+    return [w];
+  }
   function run(q) {
     var words = norm(q).split(/\s+/).filter(Boolean);
     res.innerHTML = "";
@@ -127,22 +146,27 @@
     var hits = [];
     pages.forEach(function (p) {
       var title = norm(p.title), desc = norm(p.desc), heads = norm(p.heads.join(" ")), text = norm(p.text), score = 0, all = true;
-      words.forEach(function (w) {
-        var s = 0;
-        if (title.indexOf(w) > -1) s += 10;
-        if (heads.indexOf(w) > -1) s += 5;
-        if (desc.indexOf(w) > -1) s += 4;
-        var m = text.split(w).length - 1; s += Math.min(m, 10);
-        if (!s) all = false; score += s;
+      words.forEach(function (w0) {
+        var best = 0;
+        alts(w0).forEach(function (w, k) {
+          var s = 0, wt = k === 0 ? 1 : 0.6;
+          if (title.indexOf(w) > -1) s += 10;
+          if (heads.indexOf(w) > -1) s += 5;
+          if (desc.indexOf(w) > -1) s += 4;
+          s += Math.min(text.split(w).length - 1, 10);
+          best = Math.max(best, s * wt);
+        });
+        if (!best) all = false; score += best;
       });
       if (all) hits.push({ p: p, s: score });
     });
     hits.sort(function (x, y) { return y.s - x.s; });
     count.textContent = hits.length ? hits.length + (hits.length === 1 ? " result" : " results") + " for \u201c" + q + "\u201d"
                                     : "No results for \u201c" + q + "\u201d. Try another word, or contact us and we will answer.";
+    var hlw = []; words.forEach(function (w) { alts(w).forEach(function (a) { a = a.trim(); if (a.length > 2 && hlw.indexOf(a) < 0) hlw.push(a); }); });
     hits.forEach(function (h) {
       var li = document.createElement("li");
-      li.innerHTML = '<a class="t" href="' + h.p.url + '">' + hl(h.p.title, words) + '</a><div class="u">skillstribes.com' + esc(h.p.url) + '</div><p>' + hl(snippet(h.p, words), words) + '</p>';
+      li.innerHTML = '<a class="t" href="' + h.p.url + '">' + hl(h.p.title, hlw) + '</a><div class="u">skillstribes.com' + esc(h.p.url) + '</div><p>' + hl(snippet(h.p, hlw), hlw) + '</p>';
       res.appendChild(li);
     });
     try { gtag("event", "search", { search_term: q }); } catch (e) {}
