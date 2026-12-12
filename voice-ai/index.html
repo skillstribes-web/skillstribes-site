@@ -45,6 +45,12 @@
 #callBtn{min-width:220px}
 #callBtn.end{background:var(--bad);color:#fff}
 #callBtn:disabled{opacity:.55;cursor:not-allowed}
+.code-form{display:grid;gap:8px;justify-items:center}
+.code-form label{font:500 .78rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.code-form div{display:flex;gap:8px}
+.code-form input{min-height:46px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 1rem var(--mono);width:12em;text-transform:uppercase}
+.code-help{font-size:.85rem;color:var(--muted)}
+[hidden]{display:none!important}
 .transcript{border-top:1px solid var(--line);max-height:260px;min-height:120px;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
 .transcript .empty{margin:auto;color:var(--muted);font-size:.88rem;text-align:center;max-width:300px}
 .line{max-width:90%;padding:7px 11px;border-radius:12px;font-size:.92rem;line-height:1.5}
@@ -109,7 +115,7 @@
       <div>
         <p class="eyebrow">AI voice agent · Live demo</p>
         <h1>A receptionist that <span class="v-grad">answers every call.</span></h1>
-        <p class="v-lead">Talk to our demo AI voice receptionist right here in your browser. It answers common questions, takes an appointment request, reads the details back to the caller and saves them to a Google Sheet for the team.</p>
+        <p class="v-lead">Our demo AI voice receptionist answers common questions, takes an appointment request, reads the details back to the caller and saves them to a Google Sheet for the team. Live demo calls are available on request: contact us and we will send you an access code.</p>
         <div class="v-facts"><span>English, Arabic, Urdu</span><span>Appointment requests</span><span>Saved to Google Sheets</span><span>No medical advice</span></div>
       </div>
 
@@ -122,12 +128,17 @@
         <div class="call-body">
           <div class="orb" id="orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg></div>
           <p id="status" role="status" aria-live="polite">Ready when you are.</p>
-          <button class="btn btn-gold" id="callBtn" type="button">Start demo call</button>
+          <form id="codeForm" class="code-form" autocomplete="off">
+            <label for="codeInput">Demo access code</label>
+            <div><input id="codeInput" type="text" inputmode="text" placeholder="Enter your code" maxlength="20"><button class="btn btn-line" type="submit">Unlock</button></div>
+            <p class="code-help">No code yet? <a href="/#contact">Request a live demo</a>.</p>
+          </form>
+          <button class="btn btn-gold" id="callBtn" type="button" hidden>Start demo call</button>
         </div>
         <div class="transcript" id="transcript" aria-label="Call transcript">
-          <p class="empty" id="empty">Press the button and allow the microphone. The conversation will appear here as you talk.</p>
+          <p class="empty" id="empty">Enter your access code, press the button and allow the microphone. The conversation will appear here as you talk.</p>
         </div>
-        <p class="call-foot">Bright Smile Dental is a fictional clinic made for this demo. Please do not share real health details. Calls run on Vapi, our voice platform, and may be recorded and logged for quality checks. Each demo call ends automatically after 4 minutes.</p>
+        <p class="call-foot">Bright Smile Dental is a fictional clinic made for this demo. Please do not share real health details. Calls run on Vapi, our voice platform, and may be recorded and logged for quality checks. Each demo call ends automatically after 3 minutes.</p>
       </div>
         <ul class="try" style="margin-top:16px" aria-label="Things to try">
           <li><span>Ask</span>"What are your opening hours on Friday?"</li>
@@ -213,8 +224,10 @@
   // Public values only. Never put the Vapi PRIVATE key in this file.
   var VAPI_PUBLIC_KEY = "87a6a26e-20d3-4d08-8e1b-3fe267c5ab02";
   var VAPI_ASSISTANT_ID = "3620a672-a940-4e15-a701-dee40064f935";
-  var MAX_CALL_MS = 4 * 60 * 1000;   // auto end after 4 minutes
-  var MAX_CALLS_PER_DAY = 5;         // per browser, to protect demo credit
+  var MAX_CALL_MS = 3 * 60 * 1000;   // auto end after 3 minutes
+  var MAX_CALLS_PER_DAY = 3;         // per browser, to protect demo credit
+  // SHA-256 of the access code sent to leads on request (code itself is not stored here)
+  var CODE_HASH = "451f222996d11b484d573b0d2f69a97b8359c07d29b47957ae2cdd2ea8972b3d";
 
   var call = document.getElementById("call");
   var btn = document.getElementById("callBtn");
@@ -261,6 +274,36 @@
     setState("idle", "The live demo is being set up. Please check back soon.");
     return;
   }
+
+  var codeForm = document.getElementById("codeForm");
+  var codeInput = document.getElementById("codeInput");
+  function sha256(t) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    });
+  }
+  function unlock() {
+    codeForm.hidden = true; btn.hidden = false;
+    setState("idle", "Unlocked. Ready when you are.");
+    try { sessionStorage.setItem("st_voice_ok", "1"); } catch (e) {}
+    track("voice_demo_unlocked");
+  }
+  function tryCode(raw) {
+    var c = (raw || "").trim().toUpperCase();
+    if (!c || !window.crypto || !crypto.subtle) return Promise.resolve(false);
+    return sha256(c).then(function (h) { return h === CODE_HASH; });
+  }
+  setState("idle", "Live demo calls are available on request.");
+  codeForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    tryCode(codeInput.value).then(function (ok) {
+      if (ok) unlock(); else setState("error", "That code is not valid. Please check it or request a new one.");
+    });
+  });
+  var ok0 = false; try { ok0 = sessionStorage.getItem("st_voice_ok") === "1"; } catch (e) {}
+  var urlCode = new URLSearchParams(location.search).get("code");
+  if (ok0) unlock();
+  else if (urlCode) tryCode(urlCode).then(function (ok) { if (ok) { codeInput.value = urlCode; unlock(); } });
 
   vapi = new window.Vapi(VAPI_PUBLIC_KEY);
 
