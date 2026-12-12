@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What an AI voice receptionist does for a busy clinic | SkillsTribes</title>
+<meta name="description" content="Missed calls are missed appointments. See how an AI voice receptionist answers calls, takes appointment requests and saves them to a Google Sheet.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a1020">
+<link rel="canonical" href="https://skillstribes.com/blog/ai-voice-receptionist-for-clinics/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1020'/%3E%3Ccircle cx='16' cy='8' r='4.2' fill='%235b8cff'/%3E%3Ccircle cx='8' cy='23' r='4.2' fill='%23a58bff'/%3E%3Ccircle cx='24' cy='23' r='4.2' fill='%238fb0ff'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SkillsTribes">
+<meta property="og:title" content="What an AI voice receptionist does for a busy clinic">
+<meta property="og:description" content="Missed calls are missed appointments. See how an AI voice receptionist answers calls, takes appointment requests and saves them to a Google Sheet.">
+<meta property="og:url" content="https://skillstribes.com/blog/ai-voice-receptionist-for-clinics/">
+<meta property="og:image" content="https://skillstribes.com/assets/og/voice-ai.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@500..700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261211">
+<style>
+.post{max-width:46em;padding-block:clamp(40px,7vw,80px)}
+.post h1{margin:10px 0 8px}
+.post h2{font-size:1.25rem;margin:34px 0 10px}
+.post p,.post li{color:var(--muted);line-height:1.65}
+.post ul{padding-left:1.2em;margin:8px 0}
+.post li{margin:6px 0}
+.post a{color:var(--gold-ink)}
+.post .upd{font-family:"IBM Plex Mono",monospace;font-size:.85rem}
+.post .lead{font-size:1.08rem}
+.post .cta{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+.post .back{margin-top:28px;font-family:"IBM Plex Mono",monospace;font-size:.85rem}
+.post .post-list{list-style:none;padding:0;margin:28px 0}
+.post .post-list li{border-top:1px solid var(--line);padding:22px 0;margin:0}
+.post-list h2{margin:4px 0 8px}
+.post .post-list h2 a{color:var(--fg);text-decoration:none}
+.post .post-list h2 a:hover{color:var(--gold-ink)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"What an AI voice receptionist does for a busy clinic","description":"Missed calls are missed appointments. See how an AI voice receptionist answers calls, takes appointment requests and saves them to a Google Sheet.","datePublished":"2026-12-12","mainEntityOfPage":"https://skillstribes.com/blog/ai-voice-receptionist-for-clinics/","image":"https://skillstribes.com/assets/og/voice-ai.jpg","author":{"@type":"Organization","name":"SkillsTribes"},"publisher":{"@type":"Organization","name":"SkillsTribes","url":"https://skillstribes.com/"}}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YC5H7CDRZV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YC5H7CDRZV');
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="SkillsTribes home"><svg class="logo" viewBox="0 0 32 32" width="44" height="44" aria-hidden="true"><g class="orbit"><path d="M16 6 L6.5 23 L25.5 23 Z"/><circle class="c1" cx="16" cy="6" r="4.2"/><circle class="c2" cx="6.5" cy="23" r="4.2"/><circle class="c3" cx="25.5" cy="23" r="4.2"/></g></svg><span>Skills<b>Tribes</b></span></a>
+    <nav aria-label="Main">
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/#services">Services</a>
+      <a class="nav-link" href="/hvac/">Technical</a>
+      <a class="nav-link" href="/clinics/">Healthcare</a>
+      <a class="nav-link" href="/hauldesk/">Transport</a>
+      <a class="nav-link" href="/blog/">Blog</a>
+      <a class="btn btn-gold" href="/#contact">Contact us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <article class="wrap post">
+    <p class="eyebrow">Blog · Voice AI</p>
+    <h1>What an AI voice receptionist does for a busy clinic</h1>
+    <p class="upd"><time datetime="2026-12-12">12 December 2026</time></p>
+
+    <p class="lead">A clinic's phone rings most when the front desk is busiest: during check-ins, at lunch, and in the evening after the desk has closed. Every unanswered call is a patient who may book somewhere else.</p>
+    <p>An AI voice receptionist picks up those calls. It talks with the caller in a natural voice, answers the common questions, and takes an appointment request for your team to confirm.</p>
+
+    <h2>Try it yourself</h2>
+    <p>We built a live demo for a fictional clinic, Bright Smile Dental in Dubai. You can talk to it from your browser on our <a href="/voice-ai/">AI voice agent page</a>. Ask about opening hours or prices, then ask for an appointment.</p>
+
+    <h2>What happens on a call</h2>
+    <ul>
+      <li>The receptionist greets the caller and answers questions about hours, location, services and prices, using only the information the clinic approved.</li>
+      <li>When the caller wants an appointment, it asks for their name, phone number, the treatment and a preferred day and time.</li>
+      <li>It reads the details back, so the caller can correct anything.</li>
+      <li>It saves the request as a new row in a Google Sheet, and the team calls the patient back to confirm the slot.</li>
+      <li>It ends the call politely once the caller is done.</li>
+    </ul>
+
+    <h2>Languages</h2>
+    <p>The demo speaks English by default and switches to Arabic or Urdu when the caller does. For clinics in the Gulf, where patients speak many languages, this means more callers get a clear answer on the first try.</p>
+
+    <h2>What it does not do</h2>
+    <p>The receptionist does not give medical advice. It does not invent prices, doctor names or free slots, and it does not confirm bookings on its own. Anything outside the approved information becomes a callback request for your team.</p>
+
+    <h2>How setup works</h2>
+    <p>We start with your services, opening hours, prices and the details your front desk needs from a patient. We set up the voice agent with that information, test it with real questions in each language, and connect it to your website or a phone number, with requests saved to a Google Sheet. You review its answers before it goes live.</p>
+    <p>We offer a free trial so you can hear the receptionist answer your own questions before deciding.</p>
+    <p>Skills Tribes builds AI assistants, voice agents and business software for companies in the Gulf and beyond.</p>
+
+    <div class="cta">
+      <a class="btn btn-gold" href="/voice-ai/">Try the live voice demo</a>
+      <a class="btn btn-line" href="/#contact">Contact us</a>
+    </div>
+    <p class="back"><a href="/blog/">&larr; All posts</a></p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 SkillsTribes</span>
+    <span><a href="/">Home</a> · <a href="/#services">Services</a> · <a href="/hvac/">Technical</a> · <a href="/clinics/">Healthcare</a> · <a href="/hauldesk/">Transport</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy</a></span>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8590a0bbf29c44c5a4ed90fbe47d9633"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
