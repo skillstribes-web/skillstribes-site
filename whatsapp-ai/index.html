@@ -153,8 +153,8 @@
   .empty-row { display: block !important; color: var(--muted); font-size: 0.88rem; }
   .rec-grid { display: grid; gap: clamp(24px, 4vw, 48px); align-items: center; }
   @media (min-width: 820px) { .rec-grid { grid-template-columns: minmax(0, 1fr) 340px; } }
-  .rec-vid { margin: 0 auto; width: 100%; max-width: 340px; }
-  .rec-vid video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1704; max-height: 80vh; border-radius: 22px; border: 1px solid var(--line); background: #0a1020; box-shadow: 0 18px 44px rgb(0 0 0 / 0.18); }
+  .rec-vid { margin: 0 auto; width: 100%; max-width: min(340px, 34vh); }
+  .rec-vid video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1704; border-radius: 22px; border: 1px solid var(--line); background: #0a1020; box-shadow: 0 18px 44px rgb(0 0 0 / 0.18); }
   .rec-vid figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 0.85rem; }
 </style>
 <!-- Google tag (gtag.js) -->
