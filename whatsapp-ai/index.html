@@ -151,6 +151,11 @@
   .chips button { background: var(--bg-2); border: 1px solid var(--line); color: var(--fg); border-radius: 999px; padding: 7px 13px; font: 500 0.88rem var(--body); cursor: pointer; text-align: left; }
   .chips button:hover { border-color: var(--gold); }
   .empty-row { display: block !important; color: var(--muted); font-size: 0.88rem; }
+  .rec-grid { display: grid; gap: clamp(24px, 4vw, 48px); align-items: center; }
+  @media (min-width: 820px) { .rec-grid { grid-template-columns: minmax(0, 1fr) 340px; } }
+  .rec-vid { margin: 0 auto; width: 100%; max-width: 340px; }
+  .rec-vid video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1704; max-height: 80vh; border-radius: 22px; border: 1px solid var(--line); background: #0a1020; box-shadow: 0 18px 44px rgb(0 0 0 / 0.18); }
+  .rec-vid figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 0.85rem; }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YC5H7CDRZV"></script>
@@ -197,6 +202,23 @@
           <div class="msg in">Sure. May I have your name, please? I will pass your request for Friday 6 PM to our team, and they will confirm it on this chat.<time>22:42</time></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="wrap rec-grid">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Recorded demo · real WhatsApp chat</p>
+        <h2>Watch the AI receptionist on WhatsApp.</h2>
+        <p>A 72-second recording of our demo clinic receptionist on a real WhatsApp number. A patient says hi, asks for the clinic timings and asks to book for tomorrow. The assistant answers from the clinic's approved information, collects the name and preferred time, and passes the request to the clinic team to confirm.</p>
+        <div class="facts"><span>Replies in seconds</span><span>Collects name and preferred time</span><span>Staff confirm every booking</span></div>
+      </div>
+      <figure class="rec-vid">
+        <video controls muted playsinline preload="metadata" poster="/assets/video/whatsapp-receptionist-demo-poster.jpg" width="720" height="1704">
+          <source src="/assets/video/whatsapp-receptionist-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption>Demo clinic on a WhatsApp test number. Sample name.</figcaption>
+      </figure>
     </div>
   </section>
 
