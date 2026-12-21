@@ -181,9 +181,9 @@
   function greet() {
     if (greeted) return;
     greeted = true;
-    bot(BOT ? (DEMO_GREET || "Hello! How can we help you today?") : "Hello! I can answer questions about Skills Tribes: our HVAC maintenance software, HaulDesk for transport companies, clinic appointments, WhatsApp AI assistants and more. What would you like to know?");
+    bot(BOT ? (DEMO_GREET || "Hello! How can we help you today?") : "Hello! I can answer questions about Skills Tribes: AI receptionists that answer phone calls, WhatsApp and website chat, our pricing and the free trial. What would you like to know?");
     var chips = el("div", "stc-chips");
-    (BOT ? DEMO_CHIPS : ["What does the HVAC software do?", "How does the free pilot work?", "Tell me about HaulDesk", "I want a WhatsApp AI assistant"]).forEach(function (q) {
+    (BOT ? DEMO_CHIPS : ["What does the AI receptionist do?", "How much does it cost?", "How does the free trial work?", "I want a WhatsApp AI assistant"]).forEach(function (q) {
       var c = el("button", "stc-chip", q);
       c.type = "button";
       c.addEventListener("click", function () { chips.remove(); ask(q); });
