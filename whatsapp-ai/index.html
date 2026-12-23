@@ -234,8 +234,8 @@
       </div>
       <div class="biz-tabs" role="tablist" aria-label="Sample business">
         <button type="button" role="tab" data-biz="clinic" aria-selected="true">Clinic</button>
-        <button type="button" role="tab" data-biz="transport" aria-selected="false">Transport company</button>
-        <button type="button" role="tab" data-biz="ac" aria-selected="false">AC maintenance</button>
+        <button type="button" role="tab" data-biz="dental" aria-selected="false">Dental clinic</button>
+        <button type="button" role="tab" data-biz="physio" aria-selected="false">Physiotherapy</button>
       </div>
       <div class="demo">
         <div>
@@ -302,7 +302,7 @@
       <details><summary>Will it use my current WhatsApp number?</summary><p>Yes, your WhatsApp Business number is connected to the official WhatsApp Business Platform. We check with you before any change, so your customers keep messaging the same number.</p></details>
       <details><summary>What if it does not know the answer?</summary><p>It says so politely and passes the chat to your team. It does not make up prices or promises.</p></details>
       <details><summary>Can my staff still reply themselves?</summary><p>Yes. Your team can take over any chat at any time.</p></details>
-      <details><summary>Which businesses is it for?</summary><p>Any business that gets questions on WhatsApp: clinics, transport and logistics, maintenance companies, shops, schools, real estate and more.</p></details>
+      <details><summary>Which businesses is it for?</summary><p>Any business that gets questions on WhatsApp: dental and physiotherapy clinics, medical and beauty clinics, salons, home services, training centres, real estate agencies and more.</p></details>
       <details><summary>What does it cost?</summary><p>We start with a free trial. The monthly fee depends on what the assistant needs to do, and we agree it with you in writing before the trial ends. WhatsApp's own per-message fee is paid by your business to Meta.</p></details>
     </div>
   </section>
@@ -346,29 +346,35 @@
       ],
       book: { trigger: ["book", "appointment", "visit", "slot", "reserve"], steps: ["Sure. May I have your name, please?", "Thank you, {name}. Which service, and what day and time suit you?"], done: "Thank you, {name}. I have passed your request ({detail}) to our front desk. They will confirm your appointment on this chat.", label: "Appointment request" }
     },
-    transport: {
-      name: "Sample Transport LLC", av: "T",
-      hello: "Hello! This is the assistant of Sample Transport. I can help with truck types, routes and quotes. How can I help?",
-      chips: ["What trucks do you have?", "Do you go to Saudi Arabia?", "I need a quote", "Where is my shipment?", "Can I talk to a person?"],
+    dental: {
+      name: "Sample Dental Clinic", av: "D",
+      hello: "Hello! This is the assistant of Sample Dental Clinic. I can help with timings, treatments, prices and appointments. How can I help?",
+      chips: ["How much is a check-up and cleaning?", "Do you do teeth whitening?", "Do you accept insurance?", "I have a toothache", "I want to book an appointment"],
       intents: [
-        { k: ["truck", "trailer", "flatbed", "lowbed", "type", "fleet", "vehicle", "chiller"], a: "We run 3-ton and 7-ton trucks, 40 ft flatbed trailers and lowbed trailers (sample fleet). What would you like to move?" },
-        { k: ["saudi", "oman", "qatar", "kuwait", "bahrain", "gcc", "cross", "border", "route"], a: "Yes, we cover all UAE emirates and run trips to Saudi Arabia, Oman and Qatar (sample routes). I can take your quote request now." },
-        { k: ["where is", "track", "status", "shipment", "delivered", "driver"], a: "I can't see live trip status in this demo. Please send your waybill number and I will pass it to our operations team to update you." },
-        { k: ["time", "open", "hour", "office"], a: "Our office is open Saturday to Thursday, 8 AM to 6 PM. Trips run every day." }
+        { k: ["ache", "pain", "hurt", "swell", "swollen", "bleed", "broken", "chipped", "knocked", "emergency", "urgent"], a: "I'm sorry to hear that. I can't give medical advice, but I can take your details so our team can call you back as soon as possible. If you have trouble breathing or swallowing, swelling that is spreading, or bleeding that will not stop, please go to an emergency department now. Type \"book\" to leave your details." },
+        { k: ["insur", "coverage"], a: "We work with several insurance companies (sample answer). Please tell our front desk your insurer when they call you, and they will check your cover." },
+        { k: ["whiten", "bleach"], a: "Yes, we offer teeth whitening from AED 800 (sample price). The dentist checks first that it is suitable for you. Would you like to book a check-up?" },
+        { k: ["price", "fee", "cost", "charge", "how much", "check-up", "checkup", "cleaning"], a: "A check-up and cleaning is AED 250 (sample price). Prices for other treatments depend on the dentist's assessment. Would you like to book?" },
+        { k: ["timing", "time", "open", "close", "hour", "friday", "saturday", "sunday", "today"], a: "We are open Monday to Saturday, 9 AM to 9 PM, and closed on Sunday (sample timings). Would you like to book?" },
+        { k: ["where", "location", "address", "map", "parking"], a: "We are on Sample Street, near the City Mall, with parking in the building. Here is the map pin: (sample link)." },
+        { k: ["service", "treat", "offer", "do you do", "braces", "implant", "root canal", "crown", "aligner", "filling"], a: "We offer check-ups, cleaning, fillings, root canal treatment, crowns, implants and aligners (sample list). Which one are you interested in?" }
       ],
-      book: { trigger: ["quote", "price", "rate", "cost", "how much", "book", "need a truck"], steps: ["Sure. From where to where, and what is the cargo?", "Thank you. What truck type and which date do you need?"], done: "Thank you. I have passed your quote request ({detail}) to our operations team. They will send you the rate on this chat.", label: "Quote request" }
+      book: { trigger: ["book", "appointment", "slot", "reserve"], steps: ["Sure. May I have your name, please?", "Thank you, {name}. Which treatment, and what day and time suit you?"], done: "Thank you, {name}. I have passed your request ({detail}) to our front desk. They will confirm your appointment on this chat.", label: "Appointment request" }
     },
-    ac: {
-      name: "Sample AC Services", av: "A",
-      hello: "Hello! This is the assistant of Sample AC Services. I can help with AC repair, maintenance contracts and visits. How can I help?",
-      chips: ["My AC is not cooling", "Do you have yearly contracts?", "How much is AC cleaning?", "What areas do you cover?", "Can I talk to a person?"],
+    physio: {
+      name: "Sample Physiotherapy", av: "P",
+      hello: "Hello! This is the assistant of Sample Physiotherapy. I can help with sessions, prices, home visits and appointments. How can I help?",
+      chips: ["Do you treat back pain?", "How much is a session?", "Do you offer home visits?", "Do I need a referral?", "I want to book a session"],
       intents: [
-        { k: ["contract", "amc", "yearly", "annual", "maintenance plan"], a: "Yes, we offer yearly maintenance contracts with 4 planned visits and priority breakdown calls (sample plan). Would you like a quote for your units?" },
-        { k: ["clean", "service", "price", "cost", "how much"], a: "AC cleaning is AED 120 per split unit (sample price), including filter and coil cleaning. Shall I book a visit?" },
-        { k: ["area", "cover", "where", "location", "emirate"], a: "We cover Dubai, Sharjah and Ajman (sample areas). Which area are you in?" },
-        { k: ["time", "open", "hour", "emergency", "24"], a: "Our team works every day from 8 AM to 10 PM, and we take emergency calls at night (sample timings)." }
+        { k: ["numb", "can't move", "cannot move", "can't feel", "chest pain", "emergency", "accident"], a: "I can't give medical advice, and this may need urgent care. Please call your local emergency number or go to an emergency department now. I can also ask our team to call you back." },
+        { k: ["home"], a: "Yes, our physiotherapists do home visits in the city (sample service). A home session is AED 450 (sample price). Type \"book\" and I will take your details." },
+        { k: ["referral", "insur", "coverage"], a: "It depends on your insurance plan. If you share your insurer with our front desk, they will tell you whether a doctor's referral is needed (sample answer)." },
+        { k: ["price", "fee", "cost", "charge", "how much", "package"], a: "A 45-minute session is AED 300 (sample price). The physiotherapist will suggest how many sessions you need after the first assessment. Would you like to book?" },
+        { k: ["timing", "time", "open", "close", "hour", "how long", "friday", "saturday", "sunday", "today"], a: "We are open Monday to Saturday, 8 AM to 8 PM, and each session takes about 45 minutes (sample timings). Would you like to book?" },
+        { k: ["where", "location", "address", "map", "parking"], a: "We are on Sample Street, near the City Mall, with parking in the building. Here is the map pin: (sample link)." },
+        { k: ["back", "neck", "knee", "shoulder", "sport", "injur", "pain", "service", "treat", "offer"], a: "Our physiotherapists see patients with back, neck, shoulder and knee problems, sports injuries and recovery after surgery (sample list). They assess you at the first session. I can't give medical advice, but I can book that session for you." }
       ],
-      book: { trigger: ["not cooling", "leak", "noise", "broken", "repair", "visit", "complaint", "book"], steps: ["Sorry to hear that. May I have your name and area, please?", "Thank you, {name}. How many units, and what day and time suit you for a technician visit?"], done: "Thank you, {name}. I have logged your request ({detail}) and passed it to our team. A coordinator will confirm the technician's time on this chat.", label: "Service request" }
+      book: { trigger: ["book", "appointment", "slot", "reserve"], steps: ["Sure. May I have your name, please?", "Thank you, {name}. What would you like help with, and what day and time suit you?"], done: "Thank you, {name}. I have passed your request ({detail}) to our front desk. They will confirm your session on this chat.", label: "Session request" }
     }
   };
   var HUMAN = ["person", "human", "agent", "staff", "talk to", "call me", "speak"];
@@ -397,6 +403,7 @@
   }
   function reply(text) {
     var B = BIZ[biz], t = text.toLowerCase();
+    if (flow && has(t, ["talk to", "a person", "a human"])) flow = null;
     if (flow) {
       flow.answers.push(text);
       if (flow.step === 0) flow.name = text.split(/[ ,]/)[0];

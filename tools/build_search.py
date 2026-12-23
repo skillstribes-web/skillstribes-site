@@ -66,6 +66,7 @@ def main():
     files = [f for f in files if not f.startswith(SKIP) and not any(x in f for x in SKIP)]
     out, changed = [], []
     for f in sorted(files):
+        if 'http-equiv="refresh"' in open(f, encoding="utf-8").read(): continue  # moved page
         if add_icon(f): changed.append(f)
         p = Page(); p.feed(open(f, encoding="utf-8").read())
         if "noindex" in p.robots: continue
