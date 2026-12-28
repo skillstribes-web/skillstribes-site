@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Adam Vital Physiotherapy &amp; Rehabilitation Center · AI receptionist demo by Skills Tribes</title>
+<meta name="claude:search" content="A demo page of an AI receptionist chat for Adam Vital Physiotherapy &amp; Rehabilitation Center, a physiotherapy centre, built by Skills Tribes from the clinic's public website. Visitors tap sample questions or type their own to see answers, and can make a demo booking request. Green header, chat window on the left, a short walkthrough video and a voice call panel on the right.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&amp;family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--surface:#ffffff;--ink:#1f1d22;--muted:#5d5a63;--line:#e4e1e6;--accent:#8b1d41;--accent2:#3aa39a;--onAccent:#ffffff;--head:Barlow;--body:Poppins;--accentFont:Barlow;--r:6px;--noticeBg:#e8f5f4;--noticeInk:#165c56;--topBg:#8b1d41;--topInk:#ffffff;--heroBg:linear-gradient(90deg,#3aa39a 0,#3aa39a 8px,#f6f5f7 8px);--heroInk:#1f1d22;--heroSub:#4b4851;--eyebrow:#8b1d41;--badgeLine:#c9c3cd;--chatBg:#f6f5f7;--chatTop:#8b1d41;--chatTopInk:#ffffff;--online:#6fd3c9;--botBg:#ffffff;--botInk:#1f1d22;--botLine:#e4e1e6;--meBg:#3aa39a;--meInk:#ffffff;--pillBg:#f3e7ec;--pillInk:#6b1532}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body),"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head),"Segoe UI",sans-serif;margin:0;line-height:1.08}
+button,input{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:var(--r);padding:0 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.notice{background:var(--noticeBg);color:var(--noticeInk);font-size:14px;padding:9px 0}
+.topbar{background:var(--topBg);color:var(--topInk);font-size:14px;padding:8px 0}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
+header{padding:30px 0 24px;background:var(--heroBg);color:var(--heroInk)}
+header .eyebrow{font-size:14px;font-weight:600;color:var(--eyebrow)}
+header h1{font-size:clamp(30px,5vw,50px);margin-top:8px}
+header h1 em{font-family:var(--accentFont),serif;font-style:italic;font-weight:400;color:var(--accent)}
+header p{margin:10px 0 0;max-width:62ch;color:var(--heroSub)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.badges li{border:1px solid var(--badgeLine);border-radius:999px;padding:5px 13px;font-size:14px;color:var(--heroInk)}
+main{padding:24px 0 40px}
+.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.l-split .grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}
+.l-split .side{order:-1}
+.l-branches .cards{margin-bottom:22px}
+@media(max-width:880px){.grid,.l-split .grid{grid-template-columns:minmax(0,1fr)}.l-split .side{order:0}}
+.chat{border:1px solid var(--line);border-radius:calc(var(--r)*1.6);display:flex;flex-direction:column;height:min(620px,78vh);overflow:hidden;background:var(--chatBg)}
+.chat-top{background:var(--chatTop);color:var(--chatTopInk);padding:13px 16px;display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--online);flex:none}
+.chat-top b{display:block;font-family:var(--head)}.chat-top small{opacity:.85}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:84%;padding:10px 13px;border-radius:calc(var(--r)*1.3);white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{background:var(--botBg);color:var(--botInk);border:1px solid var(--botLine);align-self:flex-start;border-top-left-radius:4px}
+.me{background:var(--meBg);color:var(--meInk);align-self:flex-end;border-top-right-radius:4px}
+.bot.urgent{box-shadow:inset 4px 0 0 #e5484d}
+.typing{color:var(--muted);font-size:14px;align-self:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+.chips button{min-height:36px;font-size:14px;padding:0 12px;border-radius:999px}
+.chips button.book{background:var(--accent);color:var(--onAccent);border-color:var(--accent);font-weight:600}
+form.send{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+form.send input{flex:1;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:var(--surface);color:var(--ink);font-size:16px}
+form.send button{background:var(--accent);color:var(--onAccent);border-color:var(--accent);font-weight:600}
+.box{border:1px solid var(--line);border-radius:calc(var(--r)*1.6);padding:18px;margin-bottom:16px;background:var(--surface)}
+.box h2{font-size:21px;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{background:var(--pillBg);color:var(--pillInk);border-radius:999px;padding:4px 11px;font-size:14px}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.rows div:last-child{border-bottom:0}.rows b{font-weight:600;text-align:end}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.cards .box{margin:0;border-top:5px solid var(--accent)}
+.cards h3{font-size:22px;margin-bottom:6px}
+.cards p{margin:4px 0}
+ul.does{margin:0;padding-left:18px}ul.does li{margin:4px 0}
+.voice button{width:100%;background:var(--accent);color:var(--onAccent);border-color:var(--accent);font-weight:600;margin-top:6px}
+.voice button[disabled]{opacity:.5;cursor:default}
+.small{font-size:14px;color:var(--muted)}
+video{width:100%;border-radius:var(--r);background:#000;display:block}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:14px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar" hidden><div class="wrap" id="topbarIn"></div></div>
+<header><div class="wrap">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="h1"></h1>
+  <p id="lead"></p>
+  <ul class="badges" id="badges"></ul>
+</div></header>
+<div class="notice"><div class="wrap" id="disclaimer"></div></div>
+
+<main><div class="wrap">
+  <div class="cards" id="cardsTop" hidden></div>
+  <div class="grid" id="grid">
+    <section class="chat" aria-label="Chat demo">
+      <div class="chat-top"><span class="dot"></span><div><b id="chatTitle"></b><small id="chatSub"></small></div></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="send" id="send"><input id="inp" autocomplete="off" aria-label="Your message"><button>Send</button></form>
+    </section>
+    <div class="side" id="side">
+      <div class="box" id="videoBox" hidden>
+        <h2>See it in under a minute</h2>
+        <video id="vid" controls preload="metadata" playsinline></video>
+      </div>
+      <div id="panels"></div>
+      <div class="box voice">
+        <h2>Talk to your receptionist</h2>
+        <p class="small" id="voiceNote"></p>
+        <button id="callBtn" type="button">Talk to your receptionist</button>
+        <p class="small" id="callStatus" role="status"></p>
+      </div>
+      <div class="box">
+        <h2>What this receptionist does</h2>
+        <ul class="does">
+          <li>Answers common questions from the clinic's own information</li>
+          <li>Takes booking requests: name, preferred time and contact number</li>
+          <li>Sends urgent or clinical questions to the clinic team</li>
+          <li>Never gives medical advice</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></main>
+
+<footer><div class="wrap">
+  <p id="footNote"></p>
+  <p><b>Skills Tribes</b> · AI receptionists for clinics and service businesses · skillstribes.com</p>
+</div></footer>
+
+<script type="application/json" id="clinic-data">{"slug": "adam-vital", "clinic_name": "Adam Vital Physiotherapy & Rehabilitation Center", "short_name": "Adam Vital", "kind": "physiotherapy centre", "staff_word": "physiotherapist", "area": "Nad Al Hamar, Dubai", "website": "https://adamvital.ae/", "checked_on": "2026-12-28", "greeting": "Welcome to Adam Vital, Nad Al Hamar. I can help with timings, insurance, our specialisations or a booking request.", "main_phone": "+971 4 251 5000", "urgent_reply": "If this is a medical emergency, please call 998 for an ambulance. For anything urgent about your care, please call the centre directly on +971 4 251 5000. I can't assess symptoms here.", "faqs": [{"id": "vo2", "chip": "Do you do VO2 max testing?", "keywords": ["vo2", "vo₂", "fitness test", "performance test", "lactate", "body composition", "running assessment", "gait"], "a": "Yes. VO2 max testing is part of Adam Vital's athletic performance assessment, together with lactate threshold testing and body composition analysis."}, {"id": "postnatal", "chip": "Women's health and postnatal?", "keywords": ["postnatal", "pregnan", "women", "pelvic", "after birth", "c-section", "diastasis"], "a": "Yes. Women's health physiotherapy is one of the centre's specialisations, covering pregnancy, postnatal recovery and pelvic floor care."}, {"id": "hours", "chip": "Opening hours", "keywords": ["open", "hours", "timing", "time", "friday", "close", "when", "weekend"], "a": "The centre is open 9:00 AM to 8:00 PM, Saturday to Thursday. It is closed on Fridays."}, {"id": "location", "chip": "Where are you?", "keywords": ["where", "location", "address", "located", "area"], "a": "Adam Vital is in Nad Al Hamar, Dubai. The clinic team can share directions when they confirm your booking."}, {"id": "insurance", "chip": "Which insurance do you accept?", "keywords": ["insurance", "insurer", "covered", "cover", "nextcare", "metlife", "nas"], "a": "The centre works with a wide range of insurance providers. Insurers shown on its website include Adnic, Almadallah, MetLife, NAS, Nextcare and Vidal. The team can confirm your plan when you book."}, {"id": "pain", "chip": "Pain management options?", "keywords": ["dry needling", "needling", "cupping", "shockwave", "shock wave", "laser", "massage", "taping", "manual therapy", "infrared"], "a": "Pain management at the centre includes dry needling, manual therapy, cupping, shockwave therapy, Kinesio taping, infrared and laser therapy, and massage therapy."}, {"id": "running", "chip": "Do you help runners?", "keywords": ["runner", "running", "marathon", "gait"], "a": "Yes. The centre offers running performance and injury services, including running injury assessment and gait and biomechanical analysis."}, {"id": "children", "chip": "Do you treat children?", "keywords": ["child", "children", "kid", "kids", "baby", "paediatric", "pediatric", "son", "daughter"], "a": "Yes. Paediatric physiotherapy is one of the centre's specialisations."}, {"id": "services", "chip": "What do you treat?", "keywords": ["treat", "services", "service", "offer", "sports", "women", "pregnancy", "neuro", "stroke", "elderly", "pain"], "a": "The centre's specialisations are sports physiotherapy and performance rehabilitation, orthopaedic, women's health, paediatric, neurological, geriatric and functional rehabilitation, and pain management."}, {"id": "since", "chip": "How long have you been open?", "keywords": ["established", "since", "been open", "years", "founded"], "a": "Adam Vital was established in 2011 and is based in Nad Al Hamar."}, {"id": "contact", "chip": "How can I contact you?", "keywords": ["contact", "phone", "call", "number", "whatsapp", "email"], "a": "You can call +971 4 251 5000, message WhatsApp +971 58 800 1188, or email enquiry@adamvital.ae. I can also take a booking request right here."}, {"id": "arabic", "chip": "Do you speak Arabic?", "keywords": ["arabic", "arab", "french", "language", "speak"], "a": "The centre's website is in English and Arabic, and its Medical Director speaks English, French and Arabic."}], "booking": {"confirm": "Thank you, {name}. I've noted your request for {time}. The clinic team will contact you on {contact} to confirm."}, "video": {"intro": "Friday morning. A patient messages Adam Vital...", "turns": [{"user": "Marhaba, are you open today? It's Friday.", "bot": "The centre is closed on Fridays. It is open 9:00 AM to 8:00 PM, Saturday to Thursday.", "caption": "Answers on your day off"}, {"user": "Do you do VO2 max testing?", "faq": "vo2", "caption": "Knows your specialisations"}, {"user": "Is Nextcare accepted?", "bot": "Nextcare is one of the insurers shown on the centre's website. The team can confirm your plan when you book.", "caption": "Handles insurance questions"}, {"user": "Please book me for tomorrow.", "bot": "Happy to help. Please send your name, a preferred time and a phone number.", "caption": "Collects the booking request"}, {"user": "Khalid, 10 AM, 050 000 0000", "bot": "Thank you, Khalid. I've noted your request for tomorrow, 10 AM. The clinic team will contact you to confirm.", "caption": "Your team confirms the booking"}]}, "theme": {"layout": "split", "eyebrow": "Prepared for Adam Vital Physiotherapy & Rehabilitation Center · demo", "headline": "Adam Vital, answering patients while your team treats them", "sub": "A receptionist set up from the centre's own pages: Friday closing, insurers, performance testing and women's health, with every booking request passed to reception.", "badges": ["Nad Al Hamar", "Since 2011", "English and Arabic website"], "topbar": ["Sat to Thu 9:00 AM to 8:00 PM", "Friday closed", "+971 4 251 5000"], "chat_title": "Adam Vital reception", "chat_sub": "AI receptionist · demo", "placeholder": "Ask about timings, insurance or a service", "book_label": "Book a consultation", "chips": ["hours", "insurance", "vo2", "postnatal", "children"], "panels": [{"title": "Opening hours", "type": "rows", "items": [["Saturday to Thursday", "9:00 AM to 8:00 PM"], ["Friday", "Closed"]]}, {"title": "Insurers on the website", "type": "pills", "items": ["Adnic", "Almadallah", "MetLife", "NAS", "Nextcare", "Vidal"], "note": "Six of the insurer logos shown on the home page. The team confirms each plan."}, {"title": "Seven specialisations", "type": "pills", "items": ["Sports physiotherapy", "Orthopaedic", "Women's health", "Paediatric", "Neurological", "Geriatric & functional", "Pain management"]}]}, "video_file": "demo-video.mp4", "voice": {"enabled": false}}</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById("clinic-data").textContent);
+  var T = D.theme || {};
+  var $ = function(id){ return document.getElementById(id); };
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  document.body.className = "l-" + (T.layout || "studio");
+  var poss = /s$/i.test(D.clinic_name) ? D.clinic_name + "'" : D.clinic_name + "'s";
+  var disclaimer = "Demo built by Skills Tribes from " + poss + " public website. Not affiliated with " + D.clinic_name + ".";
+  $("eyebrow").textContent = T.eyebrow || "AI receptionist demo";
+  var h = $("h1"); h.textContent = T.headline || D.clinic_name;
+  if (T.headline_em){ h.appendChild(document.createTextNode(" ")); h.appendChild(el("em", null, T.headline_em)); }
+  $("lead").textContent = T.sub || "";
+  (T.badges || []).forEach(function(b){ $("badges").appendChild(el("li", null, b)); });
+  if (T.topbar && T.topbar.length){ $("topbar").hidden = false; T.topbar.forEach(function(t){ $("topbarIn").appendChild(el("span", null, t)); }); }
+  $("disclaimer").textContent = disclaimer + " Answers come from the clinic's website, checked on " + D.checked_on + ". Please don't share real health details.";
+  $("footNote").textContent = disclaimer + " Nothing you type in this demo is sent or saved.";
+  $("chatTitle").textContent = T.chat_title || D.clinic_name;
+  $("chatSub").textContent = T.chat_sub || "AI receptionist, demo";
+  $("inp").placeholder = T.placeholder || "Type a question";
+  (T.cards || []).forEach(function(c){
+    var b = el("div", "box"); b.appendChild(el("h3", null, c.title));
+    (c.lines || []).forEach(function(l){ b.appendChild(el("p", "small", l)); });
+    $("cardsTop").appendChild(b); $("cardsTop").hidden = false;
+  });
+  (T.panels || []).forEach(function(p){
+    var b = el("div", "box"); b.appendChild(el("h2", null, p.title));
+    if (p.type === "rows"){ var r = el("div", "rows"); p.items.forEach(function(it){ var d = el("div"); d.appendChild(el("span", null, it[0])); d.appendChild(el("b", null, it[1])); r.appendChild(d); }); b.appendChild(r); }
+    else { var w = el("div", "pills"); p.items.forEach(function(it){ w.appendChild(el("span", null, it)); }); b.appendChild(w); }
+    if (p.note) b.appendChild(el("p", "small", p.note));
+    $("panels").appendChild(b);
+  });
+
+  // ---------- chat engine ----------
+  var log = $("log"), inp = $("inp");
+  var URGENT = ["emergency","urgent","severe","bleeding","chest pain","can't breathe","cannot breathe","accident","fainted","unbearable","swelling","swollen","broken","knocked out","fever"];
+  var CLINICAL = ["should i","what medicine","medication","medicine","diagnos","is it serious","which exercise","what exercise","x-ray result","scan result","what treatment do i need","painkiller","antibiotic","what is wrong"];
+  var BOOK = ["book","appointment","booking","reserve","schedule","slot"];
+  var state = null, req = {};
+  function has(t, list){ for (var i=0;i<list.length;i++){ if (t.indexOf(list[i])>-1) return true; } return false; }
+  function add(text, who, cls){ var p = el("div", "msg " + who + (cls ? " " + cls : ""), text); log.appendChild(p); log.scrollTop = log.scrollHeight; }
+  function bot(text, cls){
+    var t = el("div", "typing", "typing..."); log.appendChild(t); log.scrollTop = log.scrollHeight;
+    setTimeout(function(){ t.remove(); add(text, "bot", cls); }, 650);
+  }
+  function score(t, f){ var s=0; f.keywords.forEach(function(k){ if (t.indexOf(k)>-1) s += k.length; }); return s; }
+  function bestFaq(t){ var best=null, bs=0; D.faqs.forEach(function(f){ var s=score(t,f); if (s>bs){ bs=s; best=f; } }); return best; }
+  function startBooking(){
+    req = {};
+    if (D.branches && D.branches.length){ state = "branch"; bot("Happy to help with a booking request. Which branch suits you: " + D.branches.join(" or ") + "?"); }
+    else { state = "name"; bot("Happy to help with a booking request. May I have your name?"); }
+  }
+  function finishBooking(){
+    var c = D.booking.confirm.replace("{name}", req.name).replace("{time}", req.time).replace("{contact}", req.contact).replace("{branch}", req.branch || "");
+    state = null; bot(c + "\n\n(Demo only: this request is not sent anywhere.)");
+  }
+  function handle(raw){
+    var text = raw.trim(); if (!text) return;
+    add(text, "me");
+    var t = text.toLowerCase();
+    if (has(t, URGENT)){ state = null; bot(D.urgent_reply, "urgent"); return; }
+    if (state === "branch"){
+      var b = D.branches.filter(function(x){ return t.indexOf(x.toLowerCase())>-1; })[0];
+      if (!b){ bot("Please choose a branch: " + D.branches.join(" or ") + "."); return; }
+      req.branch = b; state = "name"; bot("Thanks. May I have your name?"); return;
+    }
+    if (state === "name"){ req.name = text.slice(0,40); state = "time"; bot("Thanks, " + req.name + ". What day and time would you prefer?"); return; }
+    if (state === "time"){ req.time = text.slice(0,60); state = "contact"; bot("And the best phone or WhatsApp number to reach you?"); return; }
+    if (state === "contact"){
+      if (!/\d{6,}/.test(text.replace(/[\s\-+()]/g,""))){ bot("Please send a phone number with at least 6 digits so the team can reach you."); return; }
+      req.contact = text.slice(0,30); finishBooking(); return;
+    }
+    if (has(t, CLINICAL)){ bot("I can't give medical advice here. A " + D.staff_word + " can look at this properly at your visit. Would you like me to take a booking request?"); return; }
+    if (has(t, BOOK)){ startBooking(); return; }
+    var f = bestFaq(t);
+    if (f){ bot(f.a); return; }
+    if (/^(hi|hello|hey|salam|assalam|marhaba)/.test(t)){ bot(D.greeting); return; }
+    bot("I don't have that detail from the clinic's website. I can pass your question to the clinic team, or you can call " + D.main_phone + ". Would you like to make a booking request?");
+  }
+  var chips = $("chips");
+  var bk = el("button", "book", T.book_label || "Book an appointment"); bk.type = "button";
+  bk.onclick = function(){ handle("I'd like to book an appointment"); }; chips.appendChild(bk);
+  var chipIds = T.chips || D.faqs.slice(0,5).map(function(f){ return f.id; });
+  chipIds.forEach(function(id){
+    var f = D.faqs.filter(function(x){ return x.id === id; })[0]; if (!f) return;
+    var b = el("button", null, f.chip); b.type = "button"; b.onclick = function(){ handle(f.chip); }; chips.appendChild(b);
+  });
+  $("send").addEventListener("submit", function(e){ e.preventDefault(); var v = inp.value; inp.value = ""; handle(v); });
+  add(D.greeting, "bot");
+
+  if (D.video_file){ $("videoBox").hidden = false; $("vid").src = D.video_file; }
+
+  // ---------- voice (Vapi web call), off unless enabled ----------
+  var V = D.voice || {};
+  var callBtn = $("callBtn"), callStatus = $("callStatus");
+  if (!V.enabled){
+    callBtn.disabled = true;
+    $("voiceNote").textContent = "A phone-style voice receptionist for " + D.clinic_name + " can use the same answers. Ask Skills Tribes for a live call demo.";
+    return;
+  }
+  $("voiceNote").textContent = "Speak to the receptionist in your browser, like a phone call. Calls end automatically after 3 minutes.";
+  var s = document.createElement("script"); s.src = V.sdk_url; document.body.appendChild(s);
+  s.onload = function(){
+    var vapi = new window.Vapi(V.public_key), live = false, timer = null;
+    vapi.on("call-start", function(){ live = true; callBtn.textContent = "End call"; callStatus.textContent = "Connected. Start speaking."; timer = setTimeout(function(){ vapi.stop(); }, 180000); });
+    vapi.on("call-end", function(){ live = false; clearTimeout(timer); callBtn.textContent = "Talk to your receptionist"; callStatus.textContent = "Call ended."; });
+    vapi.on("error", function(){ live = false; clearTimeout(timer); callBtn.textContent = "Talk to your receptionist"; callStatus.textContent = "The call could not start. Please allow the microphone and try again."; });
+    callBtn.onclick = function(){
+      if (live){ vapi.stop(); return; }
+      callStatus.textContent = "Connecting... please allow the microphone.";
+      Promise.resolve(vapi.start(V.assistant_id)).catch(function(){ callStatus.textContent = "The call could not start."; });
+    };
+  };
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8590a0bbf29c44c5a4ed90fbe47d9633"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
