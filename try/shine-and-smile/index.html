@@ -154,7 +154,7 @@ footer b{color:var(--ink)}
   // ---------- chat engine ----------
   var log = $("log"), inp = $("inp");
   var URGENT = ["emergency","urgent","severe","bleeding","chest pain","can't breathe","cannot breathe","accident","fainted","unbearable","swelling","swollen","broken","knocked out","fever"];
-  var CLINICAL = ["should i","what medicine","medication","medicine","diagnos","is it serious","which exercise","what exercise","x-ray result","scan result","what treatment do i need","painkiller","antibiotic","what is wrong"];
+  var CLINICAL = ["should i","what medicine","medication","medicine","diagnos","is it serious","which exercise","what exercise","x-ray result","scan result","what treatment do i need","painkiller","antibiotic","what is wrong","is it a fracture","is it broken","fracture"];
   var BOOK = ["book","appointment","booking","reserve","schedule","slot"];
   var state = null, req = {};
   function has(t, list){ for (var i=0;i<list.length;i++){ if (t.indexOf(list[i])>-1) return true; } return false; }
@@ -171,7 +171,7 @@ footer b{color:var(--ink)}
     else { state = "name"; bot("Happy to help with a booking request. May I have your name?"); }
   }
   function finishBooking(){
-    var c = D.booking.confirm.replace("{name}", req.name).replace("{time}", req.time).replace("{contact}", req.contact).replace("{branch}", req.branch || "");
+    var c = D.booking.confirm.split("{name}").join(req.name).split("{time}").join(req.time).split("{contact}").join(req.contact).split("{branch}").join(req.branch || "");
     state = null; bot(c + "\n\n(Demo only: this request is not sent anywhere.)");
   }
   function handle(raw){
@@ -180,7 +180,8 @@ footer b{color:var(--ink)}
     var t = text.toLowerCase();
     if (has(t, URGENT)){ state = null; bot(D.urgent_reply, "urgent"); return; }
     if (state === "branch"){
-      var b = D.branches.filter(function(x){ return t.indexOf(x.toLowerCase())>-1; })[0];
+      var b = D.branches.filter(function(x){ return t.indexOf(x.toLowerCase())>-1; })[0] ||
+        D.branches.filter(function(x){ return x.toLowerCase().split(" ").some(function(w){ return w.length >= 4 && t.indexOf(w)>-1; }); })[0];
       if (!b){ bot("Please choose a branch: " + D.branches.join(" or ") + "."); return; }
       req.branch = b; state = "name"; bot("Thanks. May I have your name?"); return;
     }

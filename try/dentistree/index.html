@@ -180,7 +180,8 @@ footer b{color:var(--ink)}
     var t = text.toLowerCase();
     if (has(t, URGENT)){ state = null; bot(D.urgent_reply, "urgent"); return; }
     if (state === "branch"){
-      var b = D.branches.filter(function(x){ return t.indexOf(x.toLowerCase())>-1; })[0];
+      var b = D.branches.filter(function(x){ return t.indexOf(x.toLowerCase())>-1; })[0] ||
+        D.branches.filter(function(x){ return x.toLowerCase().split(" ").some(function(w){ return w.length >= 4 && t.indexOf(w)>-1; }); })[0];
       if (!b){ bot("Please choose a branch: " + D.branches.join(" or ") + "."); return; }
       req.branch = b; state = "name"; bot("Thanks. May I have your name?"); return;
     }
