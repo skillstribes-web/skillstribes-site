@@ -165,6 +165,7 @@
   gtag('js', new Date());
   gtag('config', 'G-YC5H7CDRZV');
 </script>
+<style>.vlang{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.vlang button{font:inherit;font-size:.92rem;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}.vlang button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}.vlang button:focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px}[data-vdemo] video{aspect-ratio:1/1}</style>
 </head>
 <body>
 <header>
@@ -224,14 +225,15 @@
       <div class="sec-head">
         <p class="eyebrow">Demo 2 · AI voice receptionist</p>
         <h2>Every call answered, and the request saved for your team.</h2>
-        <p>A recorded demo call of about 2 minutes: the caller asks questions and requests an appointment, the AI reads the details back, and a new row appears in Google Sheets.</p>
+        <p>Recorded demo calls in English, Arabic and Urdu: the caller books an appointment, the AI reads the details back, and every request goes into a Google Sheet.</p>
       </div>
-      <figure style="margin:0">
-        <video controls playsinline preload="metadata" poster="/assets/video/voice-agent-demo-poster.jpg" width="1280" height="588" style="display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:#0a1020">
-          <source src="/assets/video/voice-agent-demo.mp4" type="video/mp4">
-        </video>
-        <figcaption style="margin-top:10px;color:var(--muted);font-size:0.85rem">Recorded demo call. Sample name and number.</figcaption>
-      </figure>
+      <figure style="margin:0;max-width:560px" data-vdemo>
+          <div class="vlang" role="group" aria-label="Call language"><button type="button" aria-pressed="true" data-src="/assets/video/voice-demo-en.mp4" data-poster="/assets/video/voice-demo-en-poster.jpg" data-cap="Recorded demo call in English, 83 seconds. Bright Smile Dental is a demo clinic, and the caller's voice is AI.">English</button><button type="button" aria-pressed="false" data-src="/assets/video/voice-demo-ar.mp4" data-poster="/assets/video/voice-demo-ar-poster.jpg" data-cap="Recorded demo call in Arabic, with English captions, 77 seconds. Bright Smile Dental is a demo clinic, and the caller's voice is AI."><span lang="ar">العربية</span> Arabic</button><button type="button" aria-pressed="false" data-src="/assets/video/voice-demo-ur.mp4" data-poster="/assets/video/voice-demo-ur-poster.jpg" data-cap="Recorded demo call in Urdu, with English captions, 95 seconds. Bright Smile Dental is a demo clinic, and the caller's voice is AI."><span lang="ur">اردو</span> Urdu</button></div>
+          <video controls preload="metadata" playsinline poster="/assets/video/voice-demo-en-poster.jpg" width="1080" height="1080" style="display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:#0a1020">
+            <source src="/assets/video/voice-demo-en.mp4" type="video/mp4">
+          </video>
+          <figcaption style="margin-top:10px;color:var(--muted);font-size:0.85rem" aria-live="polite">Recorded demo call in English, 83 seconds. Bright Smile Dental is a demo clinic, and the caller's voice is AI.</figcaption>
+        </figure>
       <p style="margin:14px 0 0;color:var(--muted);font-size:.95rem">Call our AI receptionist: <a href="tel:+13463381156" style="white-space:nowrap">+1 (346) 338-1156</a> (US number, demo, English, Arabic or Urdu)</p>
       <div class="cta-row"><a class="btn btn-line" href="/voice-ai/">See the voice demo</a><a class="btn btn-line" href="/#contact">Ask for a live demo call</a></div>
     </div>
@@ -293,5 +295,6 @@
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8590a0bbf29c44c5a4ed90fbe47d9633"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/assets/chat.js?v=20261221a" data-endpoint="https://skillstribes-website-chatbot.skillstribes.workers.dev/chat" defer></script>
+<script>document.querySelectorAll('[data-vdemo]').forEach(function(f){var v=f.querySelector('video'),c=f.querySelector('figcaption'),b=f.querySelectorAll('.vlang button');b.forEach(function(x){x.addEventListener('click',function(){if(x.getAttribute('aria-pressed')==='true')return;b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});v.pause();v.poster=x.dataset.poster;v.src=x.dataset.src;v.load();c.textContent=x.dataset.cap;});});});</script>
 </body>
 </html>
