@@ -162,6 +162,13 @@
   .rec-vid { margin: 0 auto; width: 100%; max-width: min(340px, 34vh); }
   .rec-vid video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1704; border-radius: 22px; border: 1px solid var(--line); background: #0a1020; box-shadow: 0 18px 44px rgb(0 0 0 / 0.18); }
   .rec-vid figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: f; }
+  @media (min-width: 900px) { .flow { grid-template-columns: repeat(5, 1fr); } }
+  .flow li { counter-increment: f; position: relative; background: var(--surface); border: 1px solid color-mix(in srgb, var(--ok) 55%, var(--line)); border-radius: 14px; padding: 16px 16px 14px; }
+  .flow li::before { content: counter(f); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ok); color: #07122e; font-weight: 700; font-size: .85rem; margin-bottom: 8px; }
+  .flow b { display: block; font-size: 1rem; }
+  .flow span { color: var(--muted); font-size: .92rem; }
+  .flow-note { margin: 12px 0 0; color: var(--muted); font-size: .95rem; }
 </style>
 <!-- Google Analytics loads only after Accept in the cookie notice -->
 <script src="/assets/consent.js?v=20261231b" defer></script>
@@ -190,12 +197,12 @@
     <div class="wrap">
       <p class="eyebrow">Our work · Demos you can check yourself</p>
       <h1>See our AI receptionists <span class="grad">at work.</span></h1>
-      <p class="lead">Every demo below runs on our own sample clinic, Bright Smile Dental, with sample names and numbers. Watch the WhatsApp chat and the phone call, then try the website chat assistant yourself. No sign-up needed.</p>
+      <p class="lead">The receptionist demos below run on our own sample clinic, Bright Smile Dental, with sample names and numbers. Watch the WhatsApp chat and the phone call, then try the website chat assistant yourself. No sign-up needed.</p>
       <div class="cta-row">
         <a class="btn btn-gold" href="/#contact">Start a free trial</a>
         <a class="btn btn-line" href="/call-audit/">Free call audit</a>
       </div>
-      <div class="facts"><span>WhatsApp</span><span>Voice calls</span><span>Website chat</span><span>Email drafts</span></div>
+      <div class="facts"><span>WhatsApp</span><span>Voice calls</span><span>Website chat</span><span>Email drafts</span><span>Automation</span></div>
     </div>
   </section>
 
@@ -251,6 +258,30 @@
         <div class="card"><h3>What to ask</h3><ul><li>What does the free trial include?</li><li>Which languages does it speak?</li><li>How long does setup take?</li></ul></div>
         <div class="card"><h3>Also on email</h3><ul><li>Sorts incoming emails by type</li><li>Drafts a reply for each one</li><li>Your team checks and sends it</li></ul></div>
       </div>
+    </div>
+  </section>
+
+  <section id="automation">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Demo 4 · Lead follow-up automation (n8n)</p>
+        <h2>Every new lead gets a reply in seconds.</h2>
+        <p>A demo workflow we built and tested in n8n. When a visitor fills in a website form, the lead is saved and answered straight away, and the business owner gets the details. Demo only, with sample leads and no client data.</p>
+      </div>
+      <ol class="flow" aria-label="How the workflow runs">
+        <li><b>Website form</b><span>A new lead comes in</span></li>
+        <li><b>Clean and check</b><span>Fixes the name and checks the email address</span></li>
+        <li><b>Save the lead</b><span>A new row in the lead table</span></li>
+        <li><b>Instant reply</b><span>A thank-you email to the lead</span></li>
+        <li><b>Owner alert</b><span>An email with the lead details</span></li>
+      </ol>
+      <p class="flow-note"><b>Invalid email?</b> Saved for your team to review, and no email is sent.</p>
+      <div class="card" style="margin-top:18px"><ul>
+        <li>Tested with 3 sample leads: every step ran without errors, in under 0.1 seconds per lead</li>
+        <li>For your business, the same flow can save to your own Google Sheet and send from your Gmail</li>
+        <li>Can work alongside your AI receptionist, so form leads get a fast answer too</li>
+      </ul></div>
+      <div class="cta-row"><a class="btn btn-line" href="/#contact">Ask about this workflow</a></div>
     </div>
   </section>
 
