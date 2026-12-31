@@ -326,12 +326,13 @@ footer a { color: var(--muted); }
   .divisions, .shots, .division.haul { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* phones: keep the menu visible as a scrollable row under the logo */
+/* phones: Free trial button next to the logo, whole menu wrapped on two lines under it */
+.nav-trial { display: none; }
 @media (max-width: 640px) {
-  header .wrap { flex-wrap: wrap; row-gap: 10px; }
-  header nav { order: 3; width: 100%; overflow-x: auto; gap: 18px; padding-bottom: 4px; scrollbar-width: none; }
-  header nav::-webkit-scrollbar { display: none; }
-  header nav a.nav-link { display: inline-block; white-space: nowrap; font-size: 0.95rem; }
+  header .wrap { flex-wrap: wrap; row-gap: 8px; }
+  header .nav-trial { display: inline-flex; order: 2; margin-left: auto; }
+  header nav { order: 3; width: 100%; flex-wrap: wrap; gap: 4px 6px; padding-bottom: 4px; }
+  header nav a.nav-link { display: inline-block; white-space: nowrap; font-size: 0.95rem; padding-inline: 10px; }
   header nav .btn { display: none; }
 }
 
@@ -443,3 +444,12 @@ header .wrap { transition: padding 0.3s ease; }
   header nav::-webkit-scrollbar { display: none; }
   header nav a.nav-link { white-space: nowrap; }
 }
+
+/* home FAQ */
+.faq-list { max-width: 760px; }
+.faq-list details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.faq-list details summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq-list details summary::-webkit-details-marker { display: none; }
+.faq-list details summary::after { content: "+"; color: var(--gold-ink); font-weight: 600; }
+.faq-list details[open] summary::after { content: "\2013"; }
+.faq-list details p { color: var(--muted); margin-top: 8px; }

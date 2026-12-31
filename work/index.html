@@ -60,7 +60,13 @@
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 999px; font: 600 0.98rem var(--body); text-decoration: none; cursor: pointer; border: 1px solid transparent; }
   .btn-gold { background: var(--gold); color: var(--on-gold); }
   .btn-line { border-color: var(--line); color: var(--fg); background: transparent; }
-  @media (max-width: 760px) { nav a.nav-link:not(.keep) { display: none; } }
+  .nav-trial { display: none; }
+  @media (max-width: 760px) {
+    header .wrap { flex-wrap: wrap; row-gap: 6px; padding-block: 10px; }
+    header .nav-trial { display: inline-flex; order: 2; margin-left: auto; }
+    header nav { order: 3; width: 100%; flex-wrap: wrap; gap: 4px 16px; }
+    header nav .btn { display: none; }
+  }
 
   .hero { border-top: 0; padding-top: clamp(40px, 7vw, 80px); }
   .hero-grid { display: grid; gap: clamp(32px, 5vw, 56px); align-items: center; }
@@ -171,6 +177,7 @@
 <header>
   <div class="wrap">
     <a class="brand" href="/" aria-label="SkillsTribes home"><svg class="logo" viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><path d="M16 6 L6.5 23 L25.5 23 Z"/><circle class="c1" cx="16" cy="6" r="4.2"/><circle class="c2" cx="6.5" cy="23" r="4.2"/><circle class="c3" cx="25.5" cy="23" r="4.2"/></svg><span>Skills<b>Tribes</b></span></a>
+    <a class="btn btn-gold nav-trial" href="/#contact">Free trial</a>
     <nav aria-label="Main">
       <a class="nav-link" href="/">Home</a>
       <a class="nav-link" href="/#receptionist" style="white-space:nowrap">Receptionist</a>
