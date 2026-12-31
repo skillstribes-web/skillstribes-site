@@ -177,26 +177,37 @@ footer b{color:var(--ink)}
   function handle(raw){
     var text = raw.trim(); if (!text) return;
     add(text, "me");
-    var t = text.toLowerCase();
+    var t = text.toLowerCase(), note = "";
+    function say(x, cls){ bot(x + note, cls); }
     if (has(t, URGENT)){ state = null; bot(D.urgent_reply, "urgent"); return; }
+    if (state){
+      if (/^(cancel|stop|no|nope|not now|never ?mind|forget it|exit|quit)\b/.test(t) || t.indexOf("cancel") > -1){ state = null; bot("No problem, I've stopped the booking request. Ask me anything else, or tap the booking button to start again."); return; }
+      if (has(t, BOOK)){ startBooking(); return; }
+      var greet = /^(hi|hello|hey|salam|assalam|marhaba)\b/.test(t) && t.split(/\s+/).length <= 4;
+      var digits = /\d{6,}/.test(text.replace(/[\s\-+()]/g,""));
+      if (greet || has(t, CLINICAL) || /\?\s*$|^(what|how|where|when|why|who|which|do|does|did|can|could|is|are|will|would)\b/.test(t) || (state === "contact" && !digits && bestFaq(t))){
+        state = null; note = "\n\n(I've stopped the booking request. You can start it again any time.)";
+        if (greet){ say(D.greeting); return; }
+      }
+    }
     if (state === "branch"){
       var b = D.branches.filter(function(x){ return t.indexOf(x.toLowerCase())>-1; })[0] ||
         D.branches.filter(function(x){ return x.toLowerCase().split(" ").some(function(w){ return w.length >= 4 && t.indexOf(w)>-1; }); })[0];
-      if (!b){ bot("Please choose a branch: " + D.branches.join(" or ") + "."); return; }
+      if (!b){ bot("Please choose a branch: " + D.branches.join(" or ") + ", or type \"cancel\" to stop."); return; }
       req.branch = b; state = "name"; bot("Thanks. May I have your name?"); return;
     }
     if (state === "name"){ req.name = text.slice(0,40); state = "time"; bot("Thanks, " + req.name + ". What day and time would you prefer?"); return; }
     if (state === "time"){ req.time = text.slice(0,60); state = "contact"; bot("And the best phone or WhatsApp number to reach you?"); return; }
     if (state === "contact"){
-      if (!/\d{6,}/.test(text.replace(/[\s\-+()]/g,""))){ bot("Please send a phone number with at least 6 digits so the team can reach you."); return; }
+      if (!digits){ bot("Please send a phone number with at least 6 digits so the team can reach you, or type \"cancel\" to stop."); return; }
       req.contact = text.slice(0,30); finishBooking(); return;
     }
-    if (has(t, CLINICAL)){ bot("I can't give medical advice here. A " + D.staff_word + " can look at this properly at your visit. Would you like me to take a booking request?"); return; }
+    if (has(t, CLINICAL)){ say("I can't give medical advice here. A " + D.staff_word + " can look at this properly at your visit. Would you like me to take a booking request?"); return; }
     if (has(t, BOOK)){ startBooking(); return; }
     var f = bestFaq(t);
-    if (f){ bot(f.a); return; }
-    if (/^(hi|hello|hey|salam|assalam|marhaba)/.test(t)){ bot(D.greeting); return; }
-    bot("I don't have that detail from the clinic's website. I can pass your question to the clinic team, or you can call " + D.main_phone + ". Would you like to make a booking request?");
+    if (f){ say(f.a); return; }
+    if (/^(hi|hello|hey|salam|assalam|marhaba)/.test(t)){ say(D.greeting); return; }
+    say("I don't have that detail from the clinic's website. I can pass your question to the clinic team, or you can call " + D.main_phone + ". Would you like to make a booking request?");
   }
   var chips = $("chips");
   var bk = el("button", "book", T.book_label || "Book an appointment"); bk.type = "button";
