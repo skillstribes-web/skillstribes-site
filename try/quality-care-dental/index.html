@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f7f6;--surface:#ffffff;--ink:#10262c;--muted:#4f6469;--line:#d7e3e2;--accent:#12424f;--accent2:#7fd1c7;--onAccent:#ffffff;--head:DM Serif Display;--body:DM Sans;--accentFont:DM Serif Display;--r:10px;--noticeBg:#e3f3f1;--noticeInk:#0e3a44;--topBg:#0c2f38;--topInk:#d6efec;--heroBg:linear-gradient(120deg,#12424f,#1c5a68);--heroInk:#ffffff;--heroSub:#cfe6e3;--eyebrow:#7fd1c7;--badgeLine:#4f8a94;--chatBg:#ffffff;--chatTop:#12424f;--chatTopInk:#ffffff;--online:#7fd1c7;--botBg:#eef5f4;--botInk:#10262c;--botLine:#d7e3e2;--meBg:#12424f;--meInk:#ffffff;--pillBg:#e3f3f1;--pillInk:#0e3a44}
+:root{--bg:#f4f7f6;--surface:#ffffff;--ink:#10262c;--muted:#4f6469;--line:#d7e3e2;--accent:#12424f;--accent2:#7fd1c7;--onAccent:#ffffff;--head:DM Serif Display;--body:DM Sans;--accentFont:DM Serif Display;--r:10px;--noticeBg:#e3f3f1;--noticeInk:#0e3a44;--topBg:#0c2f38;--topInk:#d6efec;--heroBg:linear-gradient(120deg,#12424f,#1c5a68);--heroInk:#ffffff;--heroSub:#cfe6e3;--eyebrow:#7fd1c7;--badgeLine:#4f8a94;--chatBg:#ffffff;--chatTop:#12424f;--chatTopInk:#ffffff;--online:#7fd1c7;--botBg:#eef5f4;--botInk:#10262c;--botLine:#d7e3e2;--meBg:#12424f;--meInk:#ffffff;--pillBg:#e3f3f1;--pillInk:#0e3a44;--heroEm:#7fd1c7}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body),"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--head),"Segoe UI",sans-serif;margin:0;line-height:1.08}
@@ -23,7 +23,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outlin
 header{padding:30px 0 24px;background:var(--heroBg);color:var(--heroInk)}
 header .eyebrow{font-size:14px;font-weight:600;color:var(--eyebrow)}
 header h1{font-size:clamp(30px,5vw,50px);margin-top:8px}
-header h1 em{font-family:var(--accentFont),serif;font-style:italic;font-weight:400;color:var(--accent)}
+header h1 em{font-family:var(--accentFont),serif;font-style:italic;font-weight:400;color:var(--heroEm,var(--accent))}
 header p{margin:10px 0 0;max-width:62ch;color:var(--heroSub)}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
 .badges li{border:1px solid var(--badgeLine);border-radius:999px;padding:5px 13px;font-size:14px;color:var(--heroInk)}
