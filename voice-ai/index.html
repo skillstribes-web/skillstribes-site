@@ -309,7 +309,7 @@
     if (!c || !window.crypto || !crypto.subtle) return Promise.resolve(false);
     return sha256(c).then(function (h) { return h === CODE_HASH; });
   }
-  setState("idle", "Live demo calls are available on request.");
+  setState("idle", "Have a code? Enter it below to call from your browser.");
   codeForm.addEventListener("submit", function (ev) {
     ev.preventDefault();
     tryCode(codeInput.value).then(function (ok) {
@@ -371,5 +371,6 @@
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8590a0bbf29c44c5a4ed90fbe47d9633"}'></script><!-- End Cloudflare Web Analytics -->
 <script>document.querySelectorAll('[data-vdemo]').forEach(function(f){var v=f.querySelector('video'),c=f.querySelector('figcaption'),b=f.querySelectorAll('.vlang button');b.forEach(function(x){x.addEventListener('click',function(){if(x.getAttribute('aria-pressed')==='true')return;b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});v.pause();v.poster=x.dataset.poster;v.src=x.dataset.src;v.load();c.textContent=x.dataset.cap;});});});</script>
+<script>(function(){var h=document.querySelector('header');if(!h)return;var f=function(){h.classList.toggle('scrolled',window.scrollY>12)};addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>
