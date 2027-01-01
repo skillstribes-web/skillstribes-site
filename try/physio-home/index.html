@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Physio Home · AI receptionist demo by Skills Tribes</title>
+<meta name="claude:search" content="A demo page of an AI receptionist chat for Physio Home, a home physiotherapy service in Ras Al Khaimah, built by Skills Tribes from the service's public website. Visitors tap sample questions or type their own and can make a demo home visit request. Sand and deep teal design with clinic details on the left and the chat on the right.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,400&amp;family=Nunito+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2ea;--surface:#fffdf9;--ink:#1d2b2a;--muted:#5e6b68;--line:#e3d9c9;--accent:#0f6b63;--accent2:#e8a25a;--onAccent:#ffffff;--head:Fraunces;--body:Nunito Sans;--accentFont:Fraunces;--r:10px;--noticeBg:#efe4d2;--noticeInk:#4a3b25;--topBg:#1d2b2a;--topInk:#f7f2ea;--heroBg:#0f6b63;--heroInk:#ffffff;--heroSub:#d6ebe7;--eyebrow:#f3c48f;--badgeLine:#5fa89f;--chatBg:#fffdf9;--chatTop:#0f6b63;--chatTopInk:#ffffff;--online:#f3c48f;--botBg:#f3ece1;--botInk:#1d2b2a;--botLine:#e3d9c9;--meBg:#1d2b2a;--meInk:#ffffff;--pillBg:#e2efec;--pillInk:#0c5650}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body),"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head),"Segoe UI",sans-serif;margin:0;line-height:1.08}
+button,input{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:var(--r);padding:0 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.notice{background:var(--noticeBg);color:var(--noticeInk);font-size:14px;padding:9px 0}
+.topbar{background:var(--topBg);color:var(--topInk);font-size:14px;padding:8px 0}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
+header{padding:30px 0 24px;background:var(--heroBg);color:var(--heroInk)}
+header .eyebrow{font-size:14px;font-weight:700;color:var(--eyebrow)}
+header h1{font-size:clamp(30px,5vw,50px);margin-top:8px}
+header h1 em{font-family:var(--accentFont),serif;font-style:italic;font-weight:400;color:var(--eyebrow)}
+header p{margin:10px 0 0;max-width:62ch;color:var(--heroSub)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.badges li{border:1px solid var(--badgeLine);border-radius:999px;padding:5px 13px;font-size:14px;color:var(--heroInk)}
+main{padding:24px 0 40px}
+.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.l-split .grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}
+.l-split .side{order:-1}
+.l-branches .cards{margin-bottom:22px}
+@media(max-width:880px){.grid,.l-split .grid{grid-template-columns:minmax(0,1fr)}.l-split .side{order:0}}
+.chat{border:1px solid var(--line);border-radius:calc(var(--r)*1.6);display:flex;flex-direction:column;height:min(620px,78vh);overflow:hidden;background:var(--chatBg)}
+.chat-top{background:var(--chatTop);color:var(--chatTopInk);padding:13px 16px;display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--online);flex:none}
+.chat-top b{display:block;font-family:var(--head)}.chat-top small{opacity:.85}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:84%;padding:10px 13px;border-radius:calc(var(--r)*1.3);white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{background:var(--botBg);color:var(--botInk);border:1px solid var(--botLine);align-self:flex-start;border-top-left-radius:4px}
+.me{background:var(--meBg);color:var(--meInk);align-self:flex-end;border-top-right-radius:4px}
+.bot.urgent{box-shadow:inset 4px 0 0 #e5484d}
+.typing{color:var(--muted);font-size:14px;align-self:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+.chips button{min-height:36px;font-size:14px;padding:0 12px;border-radius:999px}
+.chips button.book{background:var(--accent);color:var(--onAccent);border-color:var(--accent);font-weight:700}
+form.send{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+form.send input{flex:1;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:var(--surface);color:var(--ink);font-size:16px}
+form.send button{background:var(--accent);color:var(--onAccent);border-color:var(--accent);font-weight:700}
+.box{border:1px solid var(--line);border-radius:calc(var(--r)*1.6);padding:18px;margin-bottom:16px;background:var(--surface)}
+.box h2{font-size:21px;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{background:var(--pillBg);color:var(--pillInk);border-radius:999px;padding:4px 11px;font-size:14px}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.rows div:last-child{border-bottom:0}.rows b{font-weight:700;text-align:end}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.cards .box{margin:0;border-top:5px solid var(--accent)}
+.cards h3{font-size:22px;margin-bottom:6px}
+.cards p{margin:4px 0}
+ul.does{margin:0;padding-left:18px}ul.does li{margin:4px 0}
+.voice button{width:100%;background:var(--accent);color:var(--onAccent);border-color:var(--accent);font-weight:700;margin-top:6px}
+.voice button[disabled]{opacity:.5;cursor:default}
+.small{font-size:14px;color:var(--muted)}
+video{width:100%;border-radius:var(--r);background:#000;display:block}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:14px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar" hidden><div class="wrap" id="topbarIn"></div></div>
+<header><div class="wrap">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="h1"></h1>
+  <p id="lead"></p>
+  <ul class="badges" id="badges"></ul>
+</div></header>
+<div class="notice"><div class="wrap" id="disclaimer"></div></div>
+
+<main><div class="wrap">
+  <div class="cards" id="cardsTop" hidden></div>
+  <div class="grid" id="grid">
+    <section class="chat" aria-label="Chat demo">
+      <div class="chat-top"><span class="dot"></span><div><b id="chatTitle"></b><small id="chatSub"></small></div></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="send" id="send"><input id="inp" autocomplete="off" aria-label="Your message"><button>Send</button></form>
+    </section>
+    <div class="side" id="side">
+      <div class="box" id="videoBox" hidden>
+        <h2>See it in under a minute</h2>
+        <video id="vid" controls preload="metadata" playsinline></video>
+      </div>
+      <div id="panels"></div>
+      <div class="box voice">
+        <h2>Talk to your receptionist</h2>
+        <p class="small" id="voiceNote"></p>
+        <button id="callBtn" type="button">Talk to your receptionist</button>
+        <p class="small" id="callStatus" role="status"></p>
+      </div>
+      <div class="box">
+        <h2>What this receptionist does</h2>
+        <ul class="does">
+          <li>Answers common questions from the service's own information</li>
+          <li>Takes home visit requests: name, preferred time and contact number</li>
+          <li>Sends urgent or clinical questions to the team</li>
+          <li>Never gives medical advice</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></main>
+
+<footer><div class="wrap">
+  <p id="footNote"></p>
+  <p><b>Skills Tribes</b> · AI receptionists for clinics and service businesses · skillstribes.com</p>
+</div></footer>
+
+<script type="application/json" id="clinic-data">
+{"slug": "physio-home", "clinic_name": "Physio Home", "short_name": "Physio Home", "kind": "home physiotherapy service", "staff_word": "physiotherapist", "area": "Ras Al Khaimah", "website": "https://physiohome.ae/", "checked_on": "2026-12-31", "greeting": "Welcome to Physio Home in Ras Al Khaimah. I can help with home visits, the conditions treated, children's mobility, referrals, insurance and booking requests. How can I help?", "main_phone": "+971 52 730 9683", "urgent_reply": "If this is a medical emergency, please call 998. For an urgent question, please call Physio Home on +971 52 730 9683. I can't assess symptoms here.", "faqs": [{"id": "home", "chip": "Do you come to my home?", "keywords": ["home", "home visit", "come to", "house", "villa", "apartment", "travel"], "a": "Yes. Physio Home brings physiotherapy to patients' homes. As the website says: \"We bring the clinic to you.\""}, {"id": "area", "chip": "Which areas do you cover?", "keywords": ["area", "areas", "cover", "ras al khaimah", "rak", "where", "location", "dubai", "sharjah", "ajman"], "a": "The website lists Ras Al Khaimah as its service area. The team confirms your exact location when they call you back."}, {"id": "conditions", "chip": "What conditions do you treat?", "keywords": ["condition", "treat", "back pain", "neck", "shoulder", "knee", "pain", "sport", "injury", "surgery", "operation", "post-op", "stroke", "neuro", "chronic"], "a": "Physio Home treats musculoskeletal and sports injuries, post-operative rehabilitation, neurological disorders, chronic pain, and neck and shoulder pain."}, {"id": "kids", "chip": "Do you treat children?", "keywords": ["child", "children", "kid", "kids", "son", "daughter", "pediatric", "paediatric", "teen", "adolescent", "baby"], "a": "Yes. Physio Home offers pediatric mobility care for children and adolescents, focused on physical function and independence."}, {"id": "pilates", "chip": "Do you offer clinical Pilates?", "keywords": ["pilates", "posture", "flexibility", "strength", "core"], "a": "Yes. Clinical Pilates therapy uses Pilates-based exercises to improve strength, flexibility and posture."}, {"id": "work", "chip": "I was hurt at work", "keywords": ["work injury", "work injuries", "at work", "workplace", "job", "office", "return to work"], "a": "Physio Home treats work-related injuries, with safe return to work protocols."}, {"id": "referral", "chip": "Do I need a referral?", "keywords": ["referral", "refer", "doctor letter", "prescription"], "a": "No. The website says self-referrals are welcome, so you can book directly."}, {"id": "session", "chip": "How long is a session?", "keywords": ["how long", "session", "sessions", "minutes", "how many", "duration"], "a": "A session usually takes 45 minutes to 1 hour. The number of sessions depends on your condition, and the physiotherapist explains this at your first visit."}, {"id": "insurance", "chip": "Is it covered by insurance?", "keywords": ["insurance", "insurer", "covered", "health card", "claim", "approval", "authorization", "authorisation"], "a": "The website says many insurance plans cover physiotherapy, but cover depends on your policy. The team can help check your benefits and any pre-authorization."}, {"id": "price", "chip": "How much does it cost?", "keywords": ["price", "cost", "how much", "fee", "fees", "charge", "aed", "rate"], "a": "The website doesn't list prices. The team can explain the cost when they call you to arrange the visit."}, {"id": "hours", "chip": "When can you visit?", "keywords": ["hours", "open", "timing", "time", "when", "today", "tomorrow", "weekend", "friday", "saturday", "sunday", "evening", "morning"], "a": "The website doesn't list visiting hours. Tell me the day and time that suit you, and the team will confirm what's available."}, {"id": "female", "chip": "Can I ask for a female physio?", "keywords": ["female", "woman", "lady", "women", "ladies"], "a": "The website doesn't say. You can mention it in your booking request, and the team will let you know."}, {"id": "contact", "chip": "How can I contact you?", "keywords": ["contact", "email", "phone", "call", "number", "e-mail", "whatsapp"], "a": "You can call Physio Home on +971 52 730 9683, email contact@physiohome.ae, or use the booking form on the website."}], "booking": {"confirm": "Thank you, {name}. I've noted your request for a home visit at {time}. The Physio Home team will contact you on {contact} to confirm the visit and your area."}, "theme": {"layout": "split", "eyebrow": "Made for Physio Home, Ras Al Khaimah · demo", "headline": "Physiotherapy that comes to you.", "headline_em": "Requests taken at any hour.", "sub": "Set up from Physio Home's own website: it answers questions on home visits, conditions treated, children's mobility, referrals and insurance, then passes the booking to your team.", "badges": ["Home visits", "No referral needed", "45-60 minute sessions", "Clinical Pilates"], "topbar": ["Home visits across Ras Al Khaimah", "Self-referrals welcome", "+971 52 730 9683"], "chat_title": "Physio Home bookings", "chat_sub": "AI receptionist · demo", "placeholder": "Ask about home visits, children or insurance", "book_label": "Request a home visit", "chips": ["home", "conditions", "kids", "referral", "insurance"], "panels": [{"title": "How a home visit works", "type": "rows", "items": [["Where", "At your home, Ras Al Khaimah"], ["Session length", "45 minutes - 1 hour"], ["Referral", "Not needed"], ["Booking", "Website form or phone"]]}, {"title": "Services", "type": "pills", "items": ["Physiotherapy", "Pediatric mobility", "Clinical Pilates", "Work injuries", "Post-operative rehab", "Sports injuries", "Neurological care", "Chronic pain"]}]}, "video_file": null, "voice": {"enabled": false}}</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById("clinic-data").textContent);
+  var T = D.theme || {};
+  var $ = function(id){ return document.getElementById(id); };
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  document.body.className = "l-" + (T.layout || "studio");
+  var poss = /s$/i.test(D.clinic_name) ? D.clinic_name + "'" : D.clinic_name + "'s";
+  var disclaimer = "Demo built by Skills Tribes from " + poss + " public website. Not affiliated with " + D.clinic_name + ".";
+  $("eyebrow").textContent = T.eyebrow || "AI receptionist demo";
+  var h = $("h1"); h.textContent = T.headline || D.clinic_name;
+  if (T.headline_em){ h.appendChild(document.createTextNode(" ")); h.appendChild(el("em", null, T.headline_em)); }
+  $("lead").textContent = T.sub || "";
+  (T.badges || []).forEach(function(b){ $("badges").appendChild(el("li", null, b)); });
+  if (T.topbar && T.topbar.length){ $("topbar").hidden = false; T.topbar.forEach(function(t){ $("topbarIn").appendChild(el("span", null, t)); }); }
+  $("disclaimer").textContent = disclaimer + " Answers come from the website, checked on " + D.checked_on + ". Please don't share real health details.";
+  $("footNote").textContent = disclaimer + " Nothing you type in this demo is sent or saved.";
+  $("chatTitle").textContent = T.chat_title || D.clinic_name;
+  $("chatSub").textContent = T.chat_sub || "AI receptionist, demo";
+  $("inp").placeholder = T.placeholder || "Type a question";
+  (T.cards || []).forEach(function(c){
+    var b = el("div", "box"); b.appendChild(el("h3", null, c.title));
+    (c.lines || []).forEach(function(l){ b.appendChild(el("p", "small", l)); });
+    $("cardsTop").appendChild(b); $("cardsTop").hidden = false;
+  });
+  (T.panels || []).forEach(function(p){
+    var b = el("div", "box"); b.appendChild(el("h2", null, p.title));
+    if (p.type === "rows"){ var r = el("div", "rows"); p.items.forEach(function(it){ var d = el("div"); d.appendChild(el("span", null, it[0])); d.appendChild(el("b", null, it[1])); r.appendChild(d); }); b.appendChild(r); }
+    else { var w = el("div", "pills"); p.items.forEach(function(it){ w.appendChild(el("span", null, it)); }); b.appendChild(w); }
+    if (p.note) b.appendChild(el("p", "small", p.note));
+    $("panels").appendChild(b);
+  });
+  var log = $("log"), inp = $("inp");
+  var URGENT = ["emergency","urgent","severe","bleeding","chest pain","can't breathe","cannot breathe","accident","fainted","unbearable","swelling","swollen","broken","knocked out","fever","fell"];
+  var CLINICAL = ["should i","what medicine","medication","medicine","diagnos","is it serious","which exercise","what exercise","x-ray result","scan result","what treatment do i need","painkiller","antibiotic","what is wrong","is it a fracture","is it broken","fracture"];
+  var BOOK = ["book","appointment","booking","reserve","schedule","slot","request a home visit"];
+  var state = null, req = {};
+  function has(t, list){ for (var i=0;i<list.length;i++){ if (t.indexOf(list[i])>-1) return true; } return false; }
+  function add(text, who, cls){ var p = el("div", "msg " + who + (cls ? " " + cls : ""), text); log.appendChild(p); log.scrollTop = log.scrollHeight; }
+  function bot(text, cls){
+    var t = el("div", "typing", "typing..."); log.appendChild(t); log.scrollTop = log.scrollHeight;
+    setTimeout(function(){ t.remove(); add(text, "bot", cls); }, 650);
+  }
+  function score(t, f){ var s=0; f.keywords.forEach(function(k){ if (t.indexOf(k)>-1) s += k.length; }); return s; }
+  function bestFaq(t){ var best=null, bs=0; D.faqs.forEach(function(f){ var s=score(t,f); if (s>bs){ bs=s; best=f; } }); return best; }
+  function startBooking(){ req = {}; state = "name"; bot("Happy to help with a home visit request. May I have your name?"); }
+  function finishBooking(){
+    var c = D.booking.confirm.split("{name}").join(req.name).split("{time}").join(req.time).split("{contact}").join(req.contact);
+    state = null; bot(c + "\n\n(Demo only: this request is not sent anywhere.)");
+  }
+  function handle(raw){
+    var text = raw.trim(); if (!text) return;
+    add(text, "me");
+    var t = text.toLowerCase(), note = "";
+    function say(x, cls){ bot(x + note, cls); }
+    if (has(t, URGENT)){ state = null; bot(D.urgent_reply, "urgent"); return; }
+    if (state){
+      if (/^(cancel|stop|no|nope|not now|never ?mind|forget it|exit|quit)\b/.test(t) || t.indexOf("cancel") > -1){ state = null; bot("No problem, I've stopped the home visit request. Ask me anything else, or tap the booking button to start again."); return; }
+      if (has(t, BOOK)){ startBooking(); return; }
+      var greet = /^(hi|hello|hey|salam|assalam|marhaba)\b/.test(t) && t.split(/\s+/).length <= 4;
+      var digits = /\d{6,}/.test(text.replace(/[\s\-+()]/g,""));
+      if (greet || has(t, CLINICAL) || /\?\s*$|^(what|how|where|when|why|who|which|do|does|did|can|could|is|are|will|would)\b/.test(t) || (state === "contact" && !digits && bestFaq(t))){
+        state = null; note = "\n\n(I've stopped the home visit request. You can start it again any time.)";
+        if (greet){ say(D.greeting); return; }
+      }
+    }
+    if (state === "name"){ req.name = text.slice(0,40); state = "time"; bot("Thanks, " + req.name + ". What day and time would suit you for the visit?"); return; }
+    if (state === "time"){ req.time = text.slice(0,60); state = "contact"; bot("And the best phone number to reach you?"); return; }
+    if (state === "contact"){
+      if (!digits){ bot("Please send a phone number with at least 6 digits so the team can reach you, or type \"cancel\" to stop."); return; }
+      req.contact = text.slice(0,30); finishBooking(); return;
+    }
+    if (has(t, CLINICAL)){ say("I can't give medical advice here. A " + D.staff_word + " can look at this properly at your visit. Would you like me to take a home visit request?"); return; }
+    if (has(t, BOOK)){ startBooking(); return; }
+    var f = bestFaq(t);
+    if (f){ say(f.a); return; }
+    if (/^(hi|hello|hey|salam|assalam|marhaba)/.test(t)){ say(D.greeting); return; }
+    say("I don't have that detail from the website. You can call " + D.main_phone + ", or I can take a home visit request for the team to call you back.");
+  }
+  var chips = $("chips");
+  var bk = el("button", "book", T.book_label || "Book an appointment"); bk.type = "button";
+  bk.onclick = function(){ handle("I'd like to book a home visit"); }; chips.appendChild(bk);
+  (T.chips || []).forEach(function(id){
+    var f = D.faqs.filter(function(x){ return x.id === id; })[0]; if (!f) return;
+    var b = el("button", null, f.chip); b.type = "button"; b.onclick = function(){ handle(f.chip); }; chips.appendChild(b);
+  });
+  $("send").addEventListener("submit", function(e){ e.preventDefault(); var v = inp.value; inp.value = ""; handle(v); });
+  add(D.greeting, "bot");
+  $("callBtn").disabled = true;
+  $("voiceNote").textContent = "A phone-style voice receptionist for " + D.clinic_name + " can use the same answers. Ask Skills Tribes for a live call demo.";
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8590a0bbf29c44c5a4ed90fbe47d9633"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

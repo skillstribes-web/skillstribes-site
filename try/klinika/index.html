@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Klinika Dental Clinic · AI receptionist demo by Skills Tribes</title>
+<meta name="claude:search" content="A demo page of an AI receptionist chat for Klinika Dental Clinic in Al Barsha 1, Dubai, built by Skills Tribes from the clinic's public website. Visitors tap sample questions or type their own and can make a demo booking request. Blue and white design with the chat on the left and clinic details on the right.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8fc;--surface:#ffffff;--ink:#14243a;--muted:#5b6b7f;--line:#d6e2ee;--accent:#2563a6;--accent2:#6fa8dc;--onAccent:#ffffff;--head:DM Serif Display;--body:DM Sans;--accentFont:DM Serif Display;--r:14px;--noticeBg:#e3edf8;--noticeInk:#1f3550;--topBg:#2563a6;--topInk:#ffffff;--heroBg:#f4f8fc;--heroInk:#14243a;--heroSub:#4a5b70;--eyebrow:#2563a6;--badgeLine:#b9cde3;--chatBg:#ffffff;--chatTop:#14243a;--chatTopInk:#ffffff;--online:#6fd3a0;--botBg:#eef4fb;--botInk:#14243a;--botLine:#d6e2ee;--meBg:#2563a6;--meInk:#ffffff;--pillBg:#e3edf8;--pillInk:#1f4b7c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body),"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head),"Segoe UI",sans-serif;margin:0;line-height:1.08}
+button,input{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:var(--r);padding:0 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.notice{background:var(--noticeBg);color:var(--noticeInk);font-size:14px;padding:9px 0}
+.topbar{background:var(--topBg);color:var(--topInk);font-size:14px;padding:8px 0}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
+header{padding:30px 0 24px;background:var(--heroBg);color:var(--heroInk)}
+header .eyebrow{font-size:14px;font-weight:600;color:var(--eyebrow)}
+header h1{font-size:clamp(30px,5vw,50px);margin-top:8px}
+header h1 em{font-family:var(--accentFont),serif;font-style:italic;font-weight:400;color:var(--accent)}
+header p{margin:10px 0 0;max-width:62ch;color:var(--heroSub)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.badges li{border:1px solid var(--badgeLine);border-radius:999px;padding:5px 13px;font-size:14px;color:var(--heroInk)}
+main{padding:24px 0 40px}
+.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.l-split .grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}
+.l-split .side{order:-1}
+.l-branches .cards{margin-bottom:22px}
+@media(max-width:880px){.grid,.l-split .grid{grid-template-columns:minmax(0,1fr)}.l-split .side{order:0}}
+.chat{border:1px solid var(--line);border-radius:calc(var(--r)*1.6);display:flex;flex-direction:column;height:min(620px,78vh);overflow:hidden;background:var(--chatBg)}
+.chat-top{background:var(--chatTop);color:var(--chatTopInk);padding:13px 16px;display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--online);flex:none}
+.chat-top b{display:block;font-family:var(--head)}.chat-top small{opacity:.85}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:84%;padding:10px 13px;border-radius:calc(var(--r)*1.3);white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{background:var(--botBg);color:var(--botInk);border:1px solid var(--botLine);align-self:flex-start;border-top-left-radius:4px}
+.me{background:var(--meBg);color:var(--meInk);align-self:flex-end;border-top-right-radius:4px}
+.bot.urgent{box-shadow:inset 4px 0 0 #e5484d}
+.typing{color:var(--muted);font-size:14px;align-self:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+.chips button{min-height:36px;font-size:14px;padding:0 12px;border-radius:999px}
+.chips button.book{background:var(--accent);color:var(--onAccent);border-color:var(--accent);font-weight:600}
+form.send{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+form.send input{flex:1;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:var(--surface);color:var(--ink);font-size:16px}
+form.send button{background:var(--accent);color:var(--onAccent);border-color:var(--accent);font-weight:600}
+.box{border:1px solid var(--line);border-radius:calc(var(--r)*1.6);padding:18px;margin-bottom:16px;background:var(--surface)}
+.box h2{font-size:21px;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{background:var(--pillBg);color:var(--pillInk);border-radius:999px;padding:4px 11px;font-size:14px}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.rows div:last-child{border-bottom:0}.rows b{font-weight:600;text-align:end}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.cards .box{margin:0;border-top:5px solid var(--accent)}
+.cards h3{font-size:22px;margin-bottom:6px}
+.cards p{margin:4px 0}
+ul.does{margin:0;padding-left:18px}ul.does li{margin:4px 0}
+.voice button{width:100%;background:var(--accent);color:var(--onAccent);border-color:var(--accent);font-weight:600;margin-top:6px}
+.voice button[disabled]{opacity:.5;cursor:default}
+.small{font-size:14px;color:var(--muted)}
+video{width:100%;border-radius:var(--r);background:#000;display:block}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:14px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar" hidden><div class="wrap" id="topbarIn"></div></div>
+<header><div class="wrap">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="h1"></h1>
+  <p id="lead"></p>
+  <ul class="badges" id="badges"></ul>
+</div></header>
+<div class="notice"><div class="wrap" id="disclaimer"></div></div>
+
+<main><div class="wrap">
+  <div class="cards" id="cardsTop" hidden></div>
+  <div class="grid" id="grid">
+    <section class="chat" aria-label="Chat demo">
+      <div class="chat-top"><span class="dot"></span><div><b id="chatTitle"></b><small id="chatSub"></small></div></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="send" id="send"><input id="inp" autocomplete="off" aria-label="Your message"><button>Send</button></form>
+    </section>
+    <div class="side" id="side">
+      <div class="box" id="videoBox" hidden>
+        <h2>See it in under a minute</h2>
+        <video id="vid" controls preload="metadata" playsinline></video>
+      </div>
+      <div id="panels"></div>
+      <div class="box voice">
+        <h2>Talk to your receptionist</h2>
+        <p class="small" id="voiceNote"></p>
+        <button id="callBtn" type="button">Talk to your receptionist</button>
+        <p class="small" id="callStatus" role="status"></p>
+      </div>
+      <div class="box">
+        <h2>What this receptionist does</h2>
+        <ul class="does">
+          <li>Answers common questions from the clinic's own information</li>
+          <li>Takes booking requests: name, preferred time and contact number</li>
+          <li>Sends urgent or clinical questions to the clinic team</li>
+          <li>Never gives medical advice</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></main>
+
+<footer><div class="wrap">
+  <p id="footNote"></p>
+  <p><b>Skills Tribes</b> · AI receptionists for clinics and service businesses · skillstribes.com</p>
+</div></footer>
+
+<script type="application/json" id="clinic-data">{"slug": "klinika", "clinic_name": "Klinika Dental Clinic", "short_name": "Klinika", "kind": "dental clinic", "staff_word": "dentist", "area": "The Elite Business Center, Al Barsha 1", "website": "https://klinikadentalclinic.ae/", "checked_on": "2026-12-30", "greeting": "Welcome to Klinika Dental Clinic in Al Barsha 1. I can help with implants, Hollywood Smile, braces, children's dentistry and booking requests. How can I help?", "main_phone": "+971 4 347 4339", "urgent_reply": "If this is a medical emergency, please call 998. For urgent dental pain, please call or WhatsApp Klinika on +971 4 347 4339. I can't assess symptoms here.", "faqs": [{"id": "implant", "chip": "Do you do All-on-4 implants?", "keywords": ["implant", "all on 4", "all-on-4", "all on 6", "all-on-6", "missing tooth", "missing teeth", "lost tooth", "3d"], "a": "Yes. Klinika lists implant dentistry, 3D dental implant surgery, and All-on-4 and All-on-6 dental implants. The dentist plans the right option at your consultation."}, {"id": "cosmetic", "chip": "Hollywood Smile and whitening?", "keywords": ["hollywood", "whiten", "whitening", "zoom", "veneer", "veneers", "bonding", "cosmetic", "yellow", "smile makeover"], "a": "Yes. Cosmetic dentistry at Klinika includes Hollywood Smile, veneers, composite bonding, and teeth whitening, including laser and Zoom whitening."}, {"id": "braces", "chip": "Braces or clear aligners?", "keywords": ["braces", "aligner", "aligners", "invisalign", "straighten", "orthodont", "crooked", "retainer"], "a": "Klinika offers both dental braces and clear aligners, plus teeth retainers. The dentist checks which suits you at your visit."}, {"id": "kids", "chip": "Do you treat children?", "keywords": ["child", "children", "kid", "kids", "son", "daughter", "baby", "pediatric", "paediatric"], "a": "Yes. Klinika offers pediatric dentistry for children, alongside general and family dental care."}, {"id": "pay", "chip": "Can I pay in instalments?", "keywords": ["instalment", "installment", "tabby", "tamara", "faza", "touchpoint", "pay", "monthly", "payment"], "a": "The website shows Tabby, Tamara, Faza and Touchpoint as its payment partners. The team can explain the options when they confirm your booking."}, {"id": "insurance", "chip": "Do you take insurance?", "keywords": ["insurance", "insurer", "covered", "cover", "claim", "reimburse"], "a": "The website doesn't list insurance details. The Klinika team can check your insurance when they call you back to confirm the booking."}, {"id": "price", "chip": "How much does it cost?", "keywords": ["price", "cost", "how much", "fee", "fees", "charge", "aed", "cheap"], "a": "The website doesn't list prices. The team confirms the cost for your treatment after the dentist sees you."}, {"id": "hours", "chip": "When are you open?", "keywords": ["hours", "open", "timing", "time", "when", "saturday", "sunday", "weekend", "close", "evening"], "a": "Klinika's contact page lists Monday to Friday, 10 AM to 9 PM. Its homepage also shows some dentists seeing patients on Saturday and Sunday, so the team confirms weekend slots."}, {"id": "where", "chip": "Where is the clinic?", "keywords": ["where", "address", "location", "parking", "al barsha", "elite", "direction"], "a": "Klinika is at 310-311 The Elite Business Center, Al Barsha 1, Dubai."}, {"id": "sedation", "chip": "I'm nervous about the dentist", "keywords": ["nervous", "scared", "afraid", "anxious", "fear", "sedation", "sleep"], "a": "Klinika lists sedation dentistry among its services. Tell the team when you book, and the dentist can talk you through it."}, {"id": "dentures", "chip": "Do you make dentures?", "keywords": ["denture", "dentures", "false teeth", "repair"], "a": "Yes. Klinika lists dentures, digital dentures and quick denture repair."}, {"id": "extraction", "chip": "Wisdom tooth removal?", "keywords": ["wisdom", "extraction", "extract", "pull", "remove tooth", "root canal", "filling", "crown", "bridge", "toothache"], "a": "Yes. Klinika lists tooth and wisdom tooth extraction, root canal treatment, fillings, crowns and bridges, and toothache care."}, {"id": "team", "chip": "Who are the dentists?", "keywords": ["doctor", "dentist", "team", "who", "dr"], "a": "The website names Dr. Grieg, Dr. Simran Banu, Dr. Katrina Nagano, Dr. Marzieh Rahimi, Dr. Ahmad Alshaar, Dr. Arghavan, Dr. Alaa Mohammed and Dr. Ankita Soni."}, {"id": "contact", "chip": "How can I contact you?", "keywords": ["contact", "email", "phone", "call", "whatsapp", "number", "e-mail"], "a": "You can call or WhatsApp Klinika on +971 4 347 4339, call 050 907 8462, or email info@klinika.ae."}], "booking": {"confirm": "Thank you, {name}. I've noted your request for {time}. The Klinika team will contact you on {contact} to confirm your appointment."}, "theme": {"layout": "studio", "eyebrow": "Made for Klinika Dental Clinic · demo", "headline": "A warm welcome and a beautiful smile.", "headline_em": "Even after 9 PM.", "sub": "Set up from Klinika's own website: it answers questions on implants, Hollywood Smile, braces, children's dentistry, payment partners and your hours, then passes the booking to your team.", "badges": ["Since 2013", "All-on-4 and All-on-6", "Hollywood Smile", "Tabby & Tamara"], "topbar": ["310-311 The Elite Business Center, Al Barsha 1", "Mon-Fri 10 AM - 9 PM", "+971 4 347 4339"], "chat_title": "Ask Klinika", "chat_sub": "AI receptionist · demo", "placeholder": "Ask about implants, whitening, braces or timings", "book_label": "Book your dental appointment", "chips": ["implant", "cosmetic", "kids", "pay", "hours"], "panels": [{"title": "Clinic at a glance", "type": "rows", "items": [["Location", "Al Barsha 1"], ["Hours", "Mon-Fri, 10 AM - 9 PM"], ["Payment partners", "Tabby, Tamara, Faza, Touchpoint"], ["Dentists", "8 on the website"], ["Since", "2013"]]}, {"title": "Treatments", "type": "pills", "items": ["Implants", "All-on-4 / All-on-6", "Hollywood Smile", "Veneers", "Zoom whitening", "Braces", "Clear aligners", "Pediatric dentistry", "Sedation dentistry", "Digital dentures"]}]}, "video_file": null, "voice": {"enabled": false}}</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById("clinic-data").textContent);
+  var T = D.theme || {};
+  var $ = function(id){ return document.getElementById(id); };
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  document.body.className = "l-" + (T.layout || "studio");
+  var poss = /s$/i.test(D.clinic_name) ? D.clinic_name + "'" : D.clinic_name + "'s";
+  var disclaimer = "Demo built by Skills Tribes from " + poss + " public website. Not affiliated with " + D.clinic_name + ".";
+  $("eyebrow").textContent = T.eyebrow || "AI receptionist demo";
+  var h = $("h1"); h.textContent = T.headline || D.clinic_name;
+  if (T.headline_em){ h.appendChild(document.createTextNode(" ")); h.appendChild(el("em", null, T.headline_em)); }
+  $("lead").textContent = T.sub || "";
+  (T.badges || []).forEach(function(b){ $("badges").appendChild(el("li", null, b)); });
+  if (T.topbar && T.topbar.length){ $("topbar").hidden = false; T.topbar.forEach(function(t){ $("topbarIn").appendChild(el("span", null, t)); }); }
+  $("disclaimer").textContent = disclaimer + " Answers come from the clinic's website, checked on " + D.checked_on + ". Please don't share real health details.";
+  $("footNote").textContent = disclaimer + " Nothing you type in this demo is sent or saved.";
+  $("chatTitle").textContent = T.chat_title || D.clinic_name;
+  $("chatSub").textContent = T.chat_sub || "AI receptionist, demo";
+  $("inp").placeholder = T.placeholder || "Type a question";
+  (T.cards || []).forEach(function(c){
+    var b = el("div", "box"); b.appendChild(el("h3", null, c.title));
+    (c.lines || []).forEach(function(l){ b.appendChild(el("p", "small", l)); });
+    $("cardsTop").appendChild(b); $("cardsTop").hidden = false;
+  });
+  (T.panels || []).forEach(function(p){
+    var b = el("div", "box"); b.appendChild(el("h2", null, p.title));
+    if (p.type === "rows"){ var r = el("div", "rows"); p.items.forEach(function(it){ var d = el("div"); d.appendChild(el("span", null, it[0])); d.appendChild(el("b", null, it[1])); r.appendChild(d); }); b.appendChild(r); }
+    else { var w = el("div", "pills"); p.items.forEach(function(it){ w.appendChild(el("span", null, it)); }); b.appendChild(w); }
+    if (p.note) b.appendChild(el("p", "small", p.note));
+    $("panels").appendChild(b);
+  });
+
+  // ---------- chat engine ----------
+  var log = $("log"), inp = $("inp");
+  var URGENT = ["emergency","urgent","severe","bleeding","chest pain","can't breathe","cannot breathe","accident","fainted","unbearable","swelling","swollen","broken","knocked out","fever"];
+  var CLINICAL = ["should i","what medicine","medication","medicine","diagnos","is it serious","which exercise","what exercise","x-ray result","scan result","what treatment do i need","painkiller","antibiotic","what is wrong","is it a fracture","is it broken","fracture"];
+  var BOOK = ["book","appointment","booking","reserve","schedule","slot"];
+  var state = null, req = {};
+  function has(t, list){ for (var i=0;i<list.length;i++){ if (t.indexOf(list[i])>-1) return true; } return false; }
+  function add(text, who, cls){ var p = el("div", "msg " + who + (cls ? " " + cls : ""), text); log.appendChild(p); log.scrollTop = log.scrollHeight; }
+  function bot(text, cls){
+    var t = el("div", "typing", "typing..."); log.appendChild(t); log.scrollTop = log.scrollHeight;
+    setTimeout(function(){ t.remove(); add(text, "bot", cls); }, 650);
+  }
+  function score(t, f){ var s=0; f.keywords.forEach(function(k){ if (t.indexOf(k)>-1) s += k.length; }); return s; }
+  function bestFaq(t){ var best=null, bs=0; D.faqs.forEach(function(f){ var s=score(t,f); if (s>bs){ bs=s; best=f; } }); return best; }
+  function startBooking(){
+    req = {};
+    if (D.branches && D.branches.length){ state = "branch"; bot("Happy to help with a booking request. Which branch suits you: " + D.branches.join(" or ") + "?"); }
+    else { state = "name"; bot("Happy to help with a booking request. May I have your name?"); }
+  }
+  function finishBooking(){
+    var c = D.booking.confirm.split("{name}").join(req.name).split("{time}").join(req.time).split("{contact}").join(req.contact).split("{branch}").join(req.branch || "");
+    state = null; bot(c + "\n\n(Demo only: this request is not sent anywhere.)");
+  }
+  function handle(raw){
+    var text = raw.trim(); if (!text) return;
+    add(text, "me");
+    var t = text.toLowerCase(), note = "";
+    function say(x, cls){ bot(x + note, cls); }
+    if (has(t, URGENT)){ state = null; bot(D.urgent_reply, "urgent"); return; }
+    if (state){
+      if (/^(cancel|stop|no|nope|not now|never ?mind|forget it|exit|quit)\b/.test(t) || t.indexOf("cancel") > -1){ state = null; bot("No problem, I've stopped the booking request. Ask me anything else, or tap the booking button to start again."); return; }
+      if (has(t, BOOK)){ startBooking(); return; }
+      var greet = /^(hi|hello|hey|salam|assalam|marhaba)\b/.test(t) && t.split(/\s+/).length <= 4;
+      var digits = /\d{6,}/.test(text.replace(/[\s\-+()]/g,""));
+      if (greet || has(t, CLINICAL) || /\?\s*$|^(what|how|where|when|why|who|which|do|does|did|can|could|is|are|will|would)\b/.test(t) || (state === "contact" && !digits && bestFaq(t))){
+        state = null; note = "\n\n(I've stopped the booking request. You can start it again any time.)";
+        if (greet){ say(D.greeting); return; }
+      }
+    }
+    if (state === "branch"){
+      var b = D.branches.filter(function(x){ return t.indexOf(x.toLowerCase())>-1; })[0] ||
+        D.branches.filter(function(x){ return x.toLowerCase().split(" ").some(function(w){ return w.length >= 4 && t.indexOf(w)>-1; }); })[0];
+      if (!b){ bot("Please choose a branch: " + D.branches.join(" or ") + ", or type \"cancel\" to stop."); return; }
+      req.branch = b; state = "name"; bot("Thanks. May I have your name?"); return;
+    }
+    if (state === "name"){ req.name = text.slice(0,40); state = "time"; bot("Thanks, " + req.name + ". What day and time would you prefer?"); return; }
+    if (state === "time"){ req.time = text.slice(0,60); state = "contact"; bot("And the best phone or WhatsApp number to reach you?"); return; }
+    if (state === "contact"){
+      if (!digits){ bot("Please send a phone number with at least 6 digits so the team can reach you, or type \"cancel\" to stop."); return; }
+      req.contact = text.slice(0,30); finishBooking(); return;
+    }
+    if (has(t, CLINICAL)){ say("I can't give medical advice here. A " + D.staff_word + " can look at this properly at your visit. Would you like me to take a booking request?"); return; }
+    if (has(t, BOOK)){ startBooking(); return; }
+    var f = bestFaq(t);
+    if (f){ say(f.a); return; }
+    if (/^(hi|hello|hey|salam|assalam|marhaba)/.test(t)){ say(D.greeting); return; }
+    say("I don't have that detail from the clinic's website. I can pass your question to the clinic team, or you can call " + D.main_phone + ". Would you like to make a booking request?");
+  }
+  var chips = $("chips");
+  var bk = el("button", "book", T.book_label || "Book an appointment"); bk.type = "button";
+  bk.onclick = function(){ handle("I'd like to book an appointment"); }; chips.appendChild(bk);
+  var chipIds = T.chips || D.faqs.slice(0,5).map(function(f){ return f.id; });
+  chipIds.forEach(function(id){
+    var f = D.faqs.filter(function(x){ return x.id === id; })[0]; if (!f) return;
+    var b = el("button", null, f.chip); b.type = "button"; b.onclick = function(){ handle(f.chip); }; chips.appendChild(b);
+  });
+  $("send").addEventListener("submit", function(e){ e.preventDefault(); var v = inp.value; inp.value = ""; handle(v); });
+  add(D.greeting, "bot");
+
+  if (D.video_file){ $("videoBox").hidden = false; $("vid").src = D.video_file; }
+
+  // ---------- voice (Vapi web call), off unless enabled ----------
+  var V = D.voice || {};
+  var callBtn = $("callBtn"), callStatus = $("callStatus");
+  if (!V.enabled){
+    callBtn.disabled = true;
+    $("voiceNote").textContent = "A phone-style voice receptionist for " + D.clinic_name + " can use the same answers. Ask Skills Tribes for a live call demo.";
+    return;
+  }
+  $("voiceNote").textContent = "Speak to the receptionist in your browser, like a phone call. Calls end automatically after 3 minutes.";
+  var s = document.createElement("script"); s.src = V.sdk_url; document.body.appendChild(s);
+  s.onload = function(){
+    var vapi = new window.Vapi(V.public_key), live = false, timer = null;
+    vapi.on("call-start", function(){ live = true; callBtn.textContent = "End call"; callStatus.textContent = "Connected. Start speaking."; timer = setTimeout(function(){ vapi.stop(); }, 180000); });
+    vapi.on("call-end", function(){ live = false; clearTimeout(timer); callBtn.textContent = "Talk to your receptionist"; callStatus.textContent = "Call ended."; });
+    vapi.on("error", function(){ live = false; clearTimeout(timer); callBtn.textContent = "Talk to your receptionist"; callStatus.textContent = "The call could not start. Please allow the microphone and try again."; });
+    callBtn.onclick = function(){
+      if (live){ vapi.stop(); return; }
+      callStatus.textContent = "Connecting... please allow the microphone.";
+      Promise.resolve(vapi.start(V.assistant_id)).catch(function(){ callStatus.textContent = "The call could not start."; });
+    };
+  };
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8590a0bbf29c44c5a4ed90fbe47d9633"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
